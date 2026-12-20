@@ -220,14 +220,24 @@ h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.03em;line-height:1.1;font-w
     cursor:default;padding:18px 0 26px;scroll-snap-type:none}
   .price-card{flex:none;max-width:none;opacity:1;transform:none}
   .price-card:hover{transform:translateY(-4px)}
+  .price-card.is-active{border-color:rgba(200,241,105,.65);
+    box-shadow:0 24px 60px -30px rgba(200,241,105,.45)}
   .plan-dots{display:none}
 }
 @media(max-width:640px){
-  .pricing{gap:12px}
-  .price-card{flex-basis:86%;max-width:86%}
+  .pricing{gap:12px;margin-top:22px;padding-top:14px;padding-bottom:18px}
+  .price-card{flex-basis:86%;max-width:86%;padding:24px 20px;border-radius:24px}
+  .plan-tabs{margin-top:28px}
   .plan-tab{min-height:40px;font-size:13px}
-  .price-card{padding:30px 24px}
-  .price{font-size:46px}
+  .price-card .plan-name{font-size:13px}
+  .price-card.popular .plan-name{margin-top:20px}
+  .price-card h3{font-size:20px;margin-top:6px}
+  .price{font-size:40px;margin:14px 0 2px;white-space:nowrap}
+  .price small{font-size:13px}
+  .price-note{font-size:12.5px}
+  .price-card ul{margin:18px 0 22px;gap:10px;font-size:14px}
+  .price-btn{padding:13px;font-size:14.5px;border-radius:14px}
+  .pop-tag{top:12px;font-size:9.5px;padding:5px 11px}
 }
 
 /* faq */
@@ -604,6 +614,10 @@ document.querySelectorAll('.faq-item').forEach(function(item){
     setTimeout(function(){scrolling=false;},450);
   }
   tabs.forEach(function(t,i){t.addEventListener('click',function(){goTo(i);});});
+  cards.forEach(function(c,i){c.addEventListener('mouseenter',function(){
+    if(window.innerWidth>=1024)setActive(i);});});
+  track.addEventListener('mouseleave',function(){
+    if(window.innerWidth>=1024)setActive(1);});
   cards.forEach(function(c,i){c.addEventListener('click',function(){
     if(window.innerWidth<1024&&i!==active)goTo(i);});});
   var ticking=false;
