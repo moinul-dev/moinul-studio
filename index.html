@@ -62,6 +62,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(5,6,8,.7);
 .nav-cta{font-size:14px;font-weight:700;background:var(--lime);color:#0a0c05;padding:10px 20px;
   border-radius:999px;transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 32px -12px rgba(200,241,105,.6)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:14px;font-weight:700;border:1px solid var(--line2);background:rgba(255,255,255,.02);
+  padding:9px 18px;border-radius:999px;white-space:nowrap;transition:transform .2s,border-color .2s}
+.nav-email:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.35)}
 
 /* hero */
 .hero{padding:calc(66px + clamp(48px,9vh,110px)) 0 clamp(56px,8vh,96px);position:relative}
@@ -344,6 +348,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--faint);f
 }
 @media(max-width:680px){
   .nav-links{display:none}
+  .nav{gap:8px}
+  .nav-actions{gap:8px}
+  .nav-cta,.nav-email{font-size:13px;padding:9px 14px}
+  .logo{font-size:15px;gap:8px}
+  .logo small{display:none}
   .hero-stats{grid-template-columns:1fr 1fr}
   .hero-stats div{border-top:1px solid var(--line);padding:18px 20px}
   .hero-stats div:nth-child(-n+2){border-top:0}
@@ -385,7 +394,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--faint);f
       <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a>
       <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Free Demo</a>
+    <div class="nav-actions">
+      <a class="nav-email" href="mailto:moinulislammohabbat723@gmail.com?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
+      <a class="nav-cta" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a>
+    </div>
   </div>
 </header>
 
@@ -404,8 +416,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--faint);f
     <div class="hero-sub">
       <p>I design and launch <b>clean, mobile-first landing pages, creator portfolios and lightweight web tools</b> — built for speed, trust &amp; sales, deployed fast on global cloud networks, with zero bloat.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Book a Free Homepage Demo →</a>
-        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me Instead</a>
+        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
+        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
       </div>
     </div>
     <div class="hero-stats reveal">
@@ -663,8 +675,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--faint);f
       <h2>Let's build<br><span class="outline">yours</span> <span class="lime">next.</span></h2>
       <p>Send me your brand name or channel link — I'll build a free live homepage demo so you can see it before spending a single dollar.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Book a Free Homepage Demo →</a>
-        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me Instead</a>
+        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
+        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
       </div>
       <div class="email-row">
         <span class="email-pill">
