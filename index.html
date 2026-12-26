@@ -103,1192 +103,506 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --bg:#050608;--panel:#0a0b0e;--panel2:#0e1014;
-  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
-  --text:#f4f5f2;--muted:#a9ada5;--faint:#73776f;
-  --lime:#c8f169;--lime-dim:rgba(200,241,105,.12);--green:#3ddc84;--amber:#ffb454;
-  --max:1280px;--pad:clamp(20px,4vw,48px);
-}
+:root{--bg:#050505;--panel:#0a0a0a;--panel2:#101010;--line:#1e1e1e;--text:#f5f5f5;--mut:#a3a3a3;--lime:#c8f169;--lime-d:#0c1403}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--lime);color:#0a0c05}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img,svg{max-width:100%}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-section.wrap,.hero{padding-left:var(--pad);padding-right:var(--pad)}
-
-/* ambient */
-.glow{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(1000px 560px at 12% -10%,rgba(200,241,105,.10),transparent 60%),
-  radial-gradient(900px 600px at 95% 10%,rgba(200,241,105,.05),transparent 62%),
-  radial-gradient(1100px 700px at 50% 115%,rgba(200,241,105,.04),transparent 60%),var(--bg)}
-.noise{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-
-/* progress */
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--lime);z-index:90}
-
-/* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(5,6,8,.7);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:#0b0d08;border:1px solid var(--line2);
-  display:grid;place-items:center;color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600}
-.logo small{color:var(--faint);font-weight:500}
-.nav-links{display:flex;gap:32px;font-size:14px;color:var(--muted)}
-.nav-links a{position:relative;padding:4px 0;transition:color .2s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--lime);transition:width .25s}
-.nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
-.nav-cta{font-size:14px;font-weight:700;background:var(--lime);color:#0a0c05;padding:10px 20px;
-  border-radius:999px;transition:transform .2s,box-shadow .2s;white-space:nowrap}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 32px -12px rgba(200,241,105,.6)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.nav-email{font-size:14px;font-weight:700;border:1px solid var(--line2);background:rgba(255,255,255,.02);
-  padding:9px 18px;border-radius:999px;white-space:nowrap;transition:transform .2s,border-color .2s}
-.nav-email:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.35)}
-
-/* hero */
-.hero{padding:calc(66px + clamp(48px,9vh,110px)) 0 clamp(56px,8vh,96px);position:relative}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
-  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);letter-spacing:.06em}
-.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);
-  background:rgba(255,255,255,.03);border-radius:999px;padding:7px 16px 7px 12px;
-  font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative;flex:none}
-.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--green);
-  animation:pulse 2s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
-h1{font-size:clamp(52px,11.5vw,158px);line-height:.94;letter-spacing:-.045em;font-weight:900;
-  text-transform:uppercase;margin-top:clamp(28px,5vh,56px)}
-h1 .row{display:block;overflow:hidden}
-h1 .row>span{display:inline-block}
-.js h1 .row>span{transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.75,.25,1) forwards}
-.js h1 .row:nth-child(2)>span{animation-delay:.12s}
-.js h1 .row:nth-child(3)>span{animation-delay:.24s}
-@keyframes rise{to{transform:none}}
-h1 .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
-h1 .lime{color:var(--lime)}
-h1 .dot{color:var(--lime)}
-.hero-sub{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;
-  margin-top:clamp(36px,6vh,64px);padding-top:32px;border-top:1px solid var(--line)}
-.hero-sub p{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:620px;line-height:1.55}
-.hero-sub p b{color:var(--text)}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;
-  padding:15px 28px;border-radius:999px;transition:transform .2s,box-shadow .2s,border-color .2s;white-space:nowrap}
-.btn-primary{background:var(--lime);color:#0a0c05;box-shadow:0 12px 40px -14px rgba(200,241,105,.55)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 48px -14px rgba(200,241,105,.65)}
-.btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,7vh,72px);
-  border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.015)}
-.hero-stats div{padding:24px 26px;border-left:1px solid var(--line)}
-.hero-stats div:first-child{border-left:0}
-.hero-stats b{display:block;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;font-weight:850}
-.hero-stats b i{font-style:normal;color:var(--lime)}
-.hero-stats small{color:var(--faint);font-size:13px}
-
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  overflow:hidden;padding:20px 0;background:rgba(255,255,255,.015)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee span{font-size:clamp(20px,3vw,32px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;
-  padding-right:18px;white-space:nowrap}
-.marquee span i{font-style:normal;color:var(--lime);padding-right:18px}
-.marquee .ghost{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding:clamp(72px,11vh,128px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
-.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--lime);margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--lime)}
-h2{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.04em;line-height:1.02;font-weight:850}
-h2 .lime{color:var(--lime)}
-h2 .outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
-.sub{color:var(--muted);max-width:560px;font-size:16.5px}
-.sub b{color:var(--text)}
-
-/* work */
-.work-list{margin-top:clamp(44px,7vh,72px);display:flex;flex-direction:column;gap:clamp(28px,5vh,56px)}
-.project{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;
-  border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,44px);
-  background:linear-gradient(180deg,var(--panel2),var(--panel));position:relative;overflow:hidden;
-  transition:border-color .3s}
-.project::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
-  background:radial-gradient(640px circle at var(--mx,50%) var(--my,50%),rgba(200,241,105,.08),transparent 45%)}
-.project:hover{border-color:var(--line2)}
-.project:hover::before{opacity:1}
-.project.flip .p-visual{order:2}
-.p-index{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);letter-spacing:.14em;
-  display:flex;align-items:center;gap:14px}
-.live{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;
-  font-size:11px;color:var(--green);border:1px solid rgba(61,220,132,.35);
-  background:rgba(61,220,132,.07);padding:4px 11px;border-radius:999px;letter-spacing:.08em}
-.live i{width:6px;height:6px;border-radius:50%;background:var(--green)}
-.p-info h3{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.035em;line-height:1.02;font-weight:850;margin:16px 0 14px}
-.p-info .desc{color:var(--muted);font-size:16.5px;max-width:520px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.tags span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);
-  border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:rgba(255,255,255,.02)}
-.card-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px;position:relative;z-index:1}
-.preview{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:var(--lime);
-  border:1px solid rgba(200,241,105,.4);padding:12px 22px;border-radius:999px;transition:all .2s}
-.preview:hover{background:var(--lime-dim);transform:translateY(-1px)}
-.preview .arr{transition:transform .2s}.preview:hover .arr{transform:translate(2px,-2px)}
-.like-this{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:750;
-  padding:13px 24px;border-radius:999px;background:var(--lime);color:#0a0c05;transition:all .2s}
-.like-this:hover{box-shadow:0 12px 32px -12px rgba(200,241,105,.65);transform:translateY(-1px)}
-
-/* mock visuals */
-.p-visual{position:relative;z-index:1}
-.mock{border:1px solid var(--line);border-radius:18px;background:#07080b;padding:20px;
-  transition:transform .45s cubic-bezier(.2,.75,.25,1)}
-.project:hover .mock{transform:translateY(-6px) rotate(-.4deg)}
-.mock-bar{display:flex;gap:6px;align-items:center;margin-bottom:18px}
-.mock-bar i{width:9px;height:9px;border-radius:50%;background:#262a30;flex:none}
-.mock-bar i:first-child{background:#3a3f47}
-.mock-bar .url{margin-left:10px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);
-  border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat{display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:74%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.45}
-.bubble.them{background:#171a20;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;color:#d8dbd4}
-.bubble.me{background:var(--lime);color:#0a0c05;font-weight:600;border-bottom-right-radius:5px;align-self:flex-end}
-.chat-meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint)}
-.chat-meta span{border:1px solid var(--line);border-radius:999px;padding:4px 11px}
-.chat-meta .on{color:var(--amber);border-color:rgba(255,180,84,.4)}
-.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wallet{border:1px solid var(--line);border-radius:12px;padding:16px;background:#0b0d10}
-.wallet small{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
-.wallet b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:3px}
-.wallet em{font-style:normal;font-size:11.5px;color:var(--green)}
-.bars{display:flex;align-items:flex-end;gap:6px;height:76px;margin-top:18px}
-.bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--lime),rgba(200,241,105,.12))}
-.vault{display:flex;flex-direction:column;gap:10px}
-.vault-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);
-  border-radius:12px;padding:12px 14px;background:#0b0d10;font-size:13.5px}
-.thumb{width:34px;height:44px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:12px;color:#fff}
-.vault-item small{display:block;color:var(--faint);font-size:11.5px}
-.vault-item .dl{margin-left:auto;color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:11px}
-.url-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);
-  border:1px solid var(--line);border-radius:999px;padding:9px 15px;
-  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);margin-bottom:16px;
-  white-space:nowrap;overflow:hidden}
-.url-pill b{color:#140a02;background:linear-gradient(135deg,#ff7a1a,#ffb347);
-  padding:3px 11px;border-radius:999px;font-family:Inter,sans-serif;font-size:11px;margin-left:auto;flex:none}
-.code-lines{font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.95;color:#cbb9a6;overflow:hidden;white-space:nowrap}
-.code-lines .tag{color:#ff9a3d}.code-lines .attr{color:#c8f169}
-
-/* services */
-.services{margin-top:clamp(40px,6vh,64px);border-top:1px solid var(--line)}
-.service{display:grid;grid-template-columns:80px 1fr 1.1fr 40px;gap:24px;align-items:center;
-  padding:30px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s;position:relative}
-.service:hover{background:rgba(200,241,105,.03);padding-left:20px}
-.service .no{font-family:"JetBrains Mono",monospace;color:var(--faint);font-size:13px}
-.service h3{font-size:clamp(21px,2.8vw,30px);letter-spacing:-.025em;font-weight:800}
-.service p{color:var(--muted);font-size:15px;max-width:480px}
-.service .go{font-size:22px;color:var(--lime);transition:transform .25s}
-.service:hover .go{transform:translate(3px,-3px)}
-
-/* process */
-.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vh,64px)}
-.step{border:1px solid var(--line);border-radius:24px;padding:34px 30px;position:relative;overflow:hidden;
-  background:linear-gradient(180deg,var(--panel2),var(--panel));transition:border-color .3s,transform .3s}
-.step:hover{border-color:rgba(200,241,105,.4);transform:translateY(-4px)}
-.step .big{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:1;
-  color:transparent;-webkit-text-stroke:1.5px rgba(200,241,105,.55)}
-.step h3{font-size:20px;margin:22px 0 9px;letter-spacing:-.015em}
-.step p{color:var(--muted);font-size:15px}
-.step .free{position:absolute;top:24px;right:24px;font-family:"JetBrains Mono",monospace;font-size:11px;
-  color:#0a0c05;background:var(--lime);font-weight:600;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
-
-/* pricing */
-.pricing-head{text-align:center}
-.pricing-head .eyebrow{justify-content:center}
-.pricing-head .eyebrow::after{content:"";width:34px;height:1px;background:var(--lime)}
-.pricing-head .sub{margin:16px auto 0}
-.plan-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);
-  max-width:560px;margin:44px auto 0;border:1px solid var(--line2);border-radius:999px;
-  background:rgba(255,255,255,.03);padding:6px}
-#plan-indicator{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);
-  border-radius:999px;background:var(--lime);box-shadow:0 10px 24px -12px rgba(200,241,105,.6);
-  transition:transform .38s cubic-bezier(.22,.8,.32,1)}
-.plan-tab{position:relative;z-index:1;min-height:44px;border:0;background:none;cursor:pointer;
-  border-radius:999px;font:inherit;font-weight:650;font-size:14.5px;color:var(--muted);transition:color .25s}
-.plan-tab:hover{color:var(--text)}
-.plan-tab.is-active{color:#0a0c05}
-.pricing{display:flex;gap:16px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
-  padding:20px max(var(--pad),calc(50% - 190px)) 28px;scrollbar-width:none;cursor:grab}
-.pricing::-webkit-scrollbar{display:none}
-.pricing.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
-.pricing.is-dragging *{pointer-events:none}
-.price-card{flex:0 0 380px;max-width:86vw;scroll-snap-align:center;
-  border:1px solid var(--line);border-radius:28px;padding:40px 34px;position:relative;
-  background:linear-gradient(180deg,var(--panel2),var(--panel));display:flex;flex-direction:column;
-  overflow:hidden;opacity:.7;transform:scale(.965);
-  transition:transform .35s cubic-bezier(.22,.8,.32,1),opacity .35s,border-color .3s}
-.price-card.is-active{opacity:1;transform:scale(1)}
-.price-card.popular{border-color:rgba(200,241,105,.55);
-  background:linear-gradient(180deg,rgba(200,241,105,.08),var(--panel));
-  box-shadow:0 24px 60px -30px rgba(200,241,105,.45)}
-.pop-tag{position:absolute;top:16px;left:50%;transform:translateX(-50%);
-  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
-  color:#0a0c05;background:var(--lime);padding:6px 14px;border-radius:999px;font-weight:600;white-space:nowrap}
-.price-card.popular .plan-name{margin-top:22px}
-.price-card .plan-name{text-align:center;font-weight:700;color:var(--muted);font-size:15px}
-.price-card h3{text-align:center;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:10px}
-.price{text-align:center;font-size:58px;font-weight:900;letter-spacing:-.045em;margin:20px 0 2px;line-height:1}
-.price small{font-size:15px;color:var(--faint);font-weight:550;letter-spacing:0}
-.price-note{text-align:center;color:var(--faint);font-size:13.5px}
-.price-card ul{list-style:none;margin:28px 0 34px;display:flex;flex-direction:column;gap:14px;
-  color:var(--muted);font-size:15px}
-.price-card li{display:flex;gap:11px}
-.price-card li::before{content:"✓";color:var(--lime);font-weight:800;flex:none}
-.price-btn{margin-top:auto;text-align:center;font-weight:700;font-size:15.5px;padding:16px;
-  border-radius:16px;border:1px solid var(--line2);transition:all .2s}
-.price-btn:hover{border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
-.popular .price-btn{background:var(--lime);color:#0a0c05;border-color:transparent}
-.popular .price-btn:hover{box-shadow:0 14px 36px -12px rgba(200,241,105,.55)}
-.email-alt{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:var(--faint);transition:color .2s}
-.email-alt:hover{color:var(--lime)}
-.plan-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
-.plan-dot{width:8px;height:8px;border-radius:999px;background:#2b2f2a;transition:width .3s,background .3s}
-.plan-dot.is-active{width:26px;background:var(--lime)}
-.pricing-foot{text-align:center;color:var(--faint);font-size:14px;margin-top:20px}
-@media(min-width:1024px){
-  .pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;
-    cursor:default;padding:20px 0 28px;scroll-snap-type:none}
-  .price-card{flex:none;max-width:none;opacity:1;transform:none}
-  .price-card:hover{transform:translateY(-5px)}
-  .price-card.is-active{border-color:rgba(200,241,105,.65);
-    box-shadow:0 24px 60px -30px rgba(200,241,105,.45)}
-  .plan-dots{display:none}
-}
-
-/* faq */
-.faq{max-width:860px;margin:clamp(40px,6vh,60px) auto 0}
-.faq-item{border:1px solid var(--line);border-radius:18px;margin-bottom:12px;
-  background:linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden;transition:border-color .25s}
-.faq-item.open{border-color:rgba(200,241,105,.4)}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
-  background:none;border:0;color:var(--text);font:inherit;font-weight:650;font-size:16.5px;
-  text-align:left;padding:24px 28px;cursor:pointer}
-.faq-q .plus{flex:none;width:30px;height:30px;border:1px solid var(--line2);border-radius:50%;
-  display:grid;place-items:center;font-weight:400;transition:transform .3s,color .3s,border-color .3s}
-.faq-item.open .plus{transform:rotate(45deg);color:var(--lime);border-color:rgba(200,241,105,.5)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 28px 26px;color:var(--muted);font-size:15.5px;max-width:720px}
-
-/* big CTA + footer */
-.big-cta{padding:clamp(80px,13vh,150px) 0 0;text-align:center;position:relative;overflow:hidden}
-.big-cta .eyebrow{justify-content:center}
-.big-cta .eyebrow::after{content:"";width:34px;height:1px;background:var(--lime)}
-.big-cta h2{font-size:clamp(44px,9vw,124px);text-transform:uppercase;line-height:.96}
-.big-cta p{color:var(--muted);max-width:560px;margin:26px auto 0;font-size:17px}
-.big-cta .hero-ctas{justify-content:center;margin-top:40px}
-.email-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
-.email-pill{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line2);
-  background:rgba(0,0,0,.35);border-radius:999px;padding:8px 8px 8px 20px;
-  font-family:"JetBrains Mono",monospace;font-size:13.5px;max-width:100%}
-.email-pill span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.copy-btn{font-family:Inter,sans-serif;font-weight:700;font-size:13px;background:var(--text);
-  color:#0a0c05;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .2s;flex:none}
-.copy-btn:hover{background:var(--lime)}
-.foot-name{font-size:clamp(40px,9.4vw,150px);font-weight:900;letter-spacing:-.045em;line-height:.9;
-  text-transform:uppercase;text-align:center;margin-top:clamp(64px,10vh,120px);
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);user-select:none;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--faint);font-size:13.5px;margin-top:-8px}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo-mark-img{width:30px;height:30px;border-radius:8px;display:block;flex:none}
-.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
-footer a:hover{color:var(--lime)}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:95;
-  background:var(--lime);color:#0a0c05;font-weight:700;font-size:14px;padding:12px 24px;
-  border-radius:999px;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,.9,.3,1.2);
-  box-shadow:0 18px 44px -12px rgba(200,241,105,.5)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(34px);
-  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.25,1)}
-.js .reveal.in{opacity:1;transform:none}
-.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
-
-.wrap.hero,section.wrap{padding-left:var(--pad);padding-right:var(--pad)}
-@media(max-width:960px){
-  .project{grid-template-columns:1fr}
-  .project.flip .p-visual{order:0}
-  .process{grid-template-columns:1fr}
-  .hero-sub{grid-template-columns:1fr}
-  .hero-ctas{justify-content:flex-start}
-  .service{grid-template-columns:52px 1fr 32px}
-  .service p{grid-column:2}
-  .service .go{grid-row:1;grid-column:3}
-}
-@media(max-width:680px){
-  .nav-links{display:none}
-  .nav{gap:8px}
-  .nav-actions{gap:8px}
-  .nav-cta,.nav-email{font-size:13px;padding:9px 14px}
-  .logo{font-size:15px;gap:8px}
-  .logo small{display:none}
-  .hero-stats{grid-template-columns:1fr 1fr}
-  .hero-stats div{border-top:1px solid var(--line);padding:18px 20px}
-  .hero-stats div:nth-child(-n+2){border-top:0}
-  .hero-stats div:nth-child(3){border-left:0}
-  .pricing{gap:12px;margin-top:22px;padding-top:14px;padding-bottom:18px}
-  .price-card{flex:0 0 min(84vw,340px);max-width:min(84vw,340px);padding:26px 20px;border-radius:24px}
-  .plan-tabs{margin-top:30px}
-  .plan-tab{min-height:40px;font-size:13px;padding:0 4px}
-  .price-card .plan-name{font-size:13px}
-  .price-card.popular .plan-name{margin-top:20px}
-  .price-card h3{font-size:20px;margin-top:6px}
-  .price{font-size:42px;margin:14px 0 2px;white-space:nowrap}
-  .price small{font-size:13px}
-  .price-note{font-size:12.5px}
-  .price-card ul{margin:18px 0 22px;gap:10px;font-size:14px}
-  .price-btn{padding:13px;font-size:14.5px;border-radius:14px}
-  .pop-tag{top:12px;font-size:9.5px;padding:5px 11px}
-  .email-pill{font-size:11.5px;padding-left:14px}
-  .btn{padding:14px 22px;font-size:14.5px}
-  .card-actions .like-this,.card-actions .preview{flex:1;justify-content:center;text-align:center;white-space:nowrap;font-size:13.5px;padding:12px 10px}
-  .faq-q{padding:20px 20px;font-size:15.5px}
-  .faq-a p{padding:0 20px 22px}
-  .hero-top .loc{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .js .reveal,.js h1 .row>span{opacity:1;transform:none}
-}
-
-/* ===== creative studio layer (2026-12-26) ===== */
-:root{--cream:#f2efe4;--ink:#0a0c05}
-::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#07080a}
-::-webkit-scrollbar-thumb{background:#2a2e26;border-radius:99px;border:2px solid #07080a}
-::-webkit-scrollbar-thumb:hover{background:var(--lime)}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
-  text-transform:none;letter-spacing:-.01em}
-h1 .outline,h2 .outline,.big-cta h2 .outline{font-family:"Instrument Serif",Georgia,serif;
-  font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;
-  color:var(--lime);-webkit-text-stroke:0}
-h1 .outline{font-size:.92em}
-h1 .row{padding-bottom:.1em;margin-bottom:-.1em}
-h2 .outline{font-size:1.04em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+::selection{background:var(--lime);color:#000}
 /* floating pill nav */
-header{top:14px;left:50%;transform:translateX(-50%);right:auto;width:min(1240px,calc(100% - 24px));
-  border:1px solid var(--line2);border-radius:999px;background:rgba(8,9,11,.72);
-  box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
-header .wrap{padding-left:22px;padding-right:22px}
-.nav{height:60px}
-.hero{padding-top:calc(74px + clamp(48px,9vh,104px))}
-/* hero stickers */
-.hero{position:relative}
-.spin-badge{position:absolute;top:calc(74px + clamp(150px,24vh,240px));right:var(--pad);
-  width:128px;height:128px;z-index:3;pointer-events:none}
-.spin-badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
-.spin-badge text{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.32em;fill:var(--muted)}
-.spin-badge .core{position:absolute;inset:0;display:grid;place-items:center;
-  font-size:30px;color:var(--lime)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sticker{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;
-  font-size:13px;padding:8px 16px;border-radius:999px;transform:rotate(-4deg);
-  box-shadow:0 14px 34px -14px rgba(200,241,105,.7);margin-left:18px;vertical-align:middle;
-  letter-spacing:0;text-transform:none;white-space:nowrap}
-.h1-pill{display:inline-block;width:1.9em;height:.62em;border-radius:999px;vertical-align:baseline;
-  margin-left:.14em;border:2px solid rgba(200,241,105,.65);position:relative;overflow:hidden;
-  background:linear-gradient(120deg,#1a2410,#0b0d08 55%),radial-gradient(circle at 25% 50%,var(--lime) 0 18%,transparent 19%)}
-.h1-pill::after{content:"↗";position:absolute;right:.18em;top:50%;transform:translateY(-52%);
-  font-size:.34em;color:var(--lime);font-style:normal;font-family:Inter,sans-serif;font-weight:800}
-.scroll-hint{display:flex;align-items:center;gap:12px;margin-top:26px;
-  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--faint)}
-.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--lime),transparent);
-  display:block;animation:drip 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
-/* buttons shine + magnetic handled in JS */
-.btn,.nav-cta,.like-this,.price-btn{position:relative;overflow:hidden}
-.btn::after,.nav-cta::after,.like-this::after{content:"";position:absolute;top:0;left:-80%;
-  width:55%;height:100%;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
-  transition:left .55s ease;pointer-events:none}
-.btn:hover::after,.nav-cta:hover::after,.like-this:hover::after{left:130%}
-/* work: stacked sticky cards (desktop) + ghost numbers */
-.project{box-shadow:0 -18px 50px -30px rgba(0,0,0,.85)}
-.project .ghost-no{position:absolute;right:14px;top:-26px;font-size:150px;font-weight:900;
-  letter-spacing:-.06em;line-height:1;color:transparent;pointer-events:none;z-index:0;
-  -webkit-text-stroke:1.5px rgba(255,255,255,.07)}
-@media(min-width:961px){
-  .work-list{gap:0}
-  .project{position:sticky;top:96px;margin-bottom:34px;min-height:430px}
-  .project:nth-child(odd){transform:rotate(-.35deg)}
-  .project:nth-child(even){transform:rotate(.35deg)}
-  .js .project.reveal{transform:translateY(34px)}
-  .js .project.reveal.in{transform:rotate(0)}
-  .project:hover{border-color:rgba(200,241,105,.45)}
+nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:34px;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:#000;font-weight:900;font-size:17px}
+.nav-links{display:flex;gap:22px;font-size:15px;color:#e5e5e5}
+.nav-links a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:500;border:1px solid transparent;transition:.25s;white-space:nowrap}
+.btn-lime{background:var(--lime);color:#0a0f02}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,241,105,.28)}
+.btn-dark{background:#171717;color:#fff;border-color:#262626}
+.btn-dark:hover{border-color:var(--lime);color:var(--lime)}
+.btn-nav{padding:12px 26px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 10px}
+/* hero */
+.hero{padding:176px 0 110px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;background:#0a0a0a}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
+h1{font-size:clamp(44px,5.2vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.06;margin:34px 0 26px}
+h1 .lime{color:var(--lime)}
+.sub{font-size:18px;line-height:1.55;color:var(--mut);max-width:520px;font-weight:400}
+.hero-btns{display:flex;gap:14px;margin:38px 0 44px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:16px}
+.avatars{display:flex}
+.avatars span{width:42px;height:42px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;margin-left:-10px;background:#1c1c1c;color:var(--lime)}
+.avatars span:first-child{margin-left:0;background:var(--lime);color:#000}
+.avatars .plus{background:#f5f5f5;color:#000}
+.stars{color:#facc15;letter-spacing:2px;font-size:14px}
+.proof p{font-size:15px;margin-top:3px}
+.hero-visual{position:relative;aspect-ratio:1/1.02;border-radius:28px;border:1px solid #232323;overflow:hidden;background:repeating-linear-gradient(45deg,#141414 0 2px,#0d0d0d 2px 14px)}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;width:55%;height:55%;border-radius:50%;filter:blur(70px);background:rgba(200,241,105,.34)}
+.hero-visual:before{top:-18%;left:-14%}
+.hero-visual:after{bottom:-20%;right:-14%;background:rgba(200,241,105,.22)}
+.mock{position:absolute;left:9%;right:9%;top:12%;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:18px;padding:20px;z-index:2}
+.mock-bar{display:flex;gap:7px;margin-bottom:16px}.mock-bar i{width:10px;height:10px;border-radius:50%;background:#333}.mock-bar i:first-child{background:var(--lime)}
+.mock h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.mock h3 em{color:var(--lime);font-style:normal}
+.mock p{color:var(--mut);font-size:13px;margin:10px 0 16px;line-height:1.5}
+.mock-btn{display:inline-block;background:var(--lime);color:#000;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600}
+.chip{position:absolute;z-index:3;background:rgba(10,10,10,.94);border:1px solid #2a2a2a;border-radius:14px;padding:12px 16px;font-size:13px}
+.chip b{color:var(--lime);display:block;font-size:17px}
+.chip1{left:7%;bottom:13%}.chip2{right:7%;bottom:26%}
+/* sections */
+section{padding:104px 0 20px}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 64px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-size:14px;background:#0a0a0a}
+h2{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:26px 0 18px}
+.sec-head p{color:var(--mut);font-size:17px;line-height:1.55}
+/* services stacked cards */
+.svc{position:sticky;top:104px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:28px;min-height:430px}
+.svc h3{font-size:30px;font-weight:500;letter-spacing:-.02em;margin-bottom:20px}
+.svc p{color:var(--mut);font-size:16px;line-height:1.65;max-width:420px;margin-bottom:34px}
+.svc-num{color:var(--lime);font-size:14px;font-weight:600;letter-spacing:.14em;display:block;margin-bottom:18px}
+.svc-visual{height:100%;min-height:320px;border-radius:16px;border:1px solid #222;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#161616 0 2px,#0e0e0e 2px 14px);display:flex;align-items:center;justify-content:center}
+.svc-visual:before{content:"";position:absolute;width:60%;height:60%;border-radius:50%;filter:blur(70px);background:rgba(200,241,105,.26)}
+.svc-visual .big{position:relative;font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-.03em;text-align:center;line-height:1.12;padding:20px}
+.svc-visual .big em{color:var(--lime);font-style:normal}
+/* work */
+.filters{display:flex;gap:10px;justify-content:center;margin:-24px 0 48px;flex-wrap:wrap}
+.filter{border:1px solid #2a2a2a;background:transparent;color:var(--mut);border-radius:999px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.filter:hover{color:#fff}
+.filter.on{color:#fff;border-color:var(--lime)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.work:hover{transform:translateY(-6px);border-color:#333}
+.work-visual{position:relative;aspect-ratio:4/3.4;background:repeating-linear-gradient(45deg,#151515 0 2px,#0d0d0d 2px 14px);padding:20px;display:flex;flex-direction:column}
+.work-visual:before{content:"";position:absolute;width:65%;height:65%;top:-25%;right:-20%;border-radius:50%;filter:blur(60px);background:rgba(200,241,105,.22)}
+.work-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;color:#d4d4d4}
+.live{color:var(--lime);font-weight:700}
+.work-lines{position:relative;margin-top:auto;background:rgba(5,5,5,.82);border:1px solid #262626;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.9;color:#e5e5e5}
+.work-lines b{color:var(--lime)}
+.work-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.work-body h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.work-body p{color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tags span{border:1px solid #262626;border-radius:999px;padding:5px 12px;font-size:12px;color:#d4d4d4}
+.work-links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.work-links a{color:var(--lime)}
+.work-links a:hover{text-decoration:underline}
+.work-links .want{color:#fff;margin-left:auto}
+/* why bento */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bento-big{position:relative;border-radius:22px;border:1px solid var(--line);overflow:hidden;min-height:520px;background:repeating-linear-gradient(45deg,#151515 0 2px,#0d0d0d 2px 14px)}
+.bento-big:before{content:"";position:absolute;width:70%;height:55%;top:-20%;left:-15%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.3)}
+.bento-big .inner{position:absolute;left:0;right:0;bottom:0;padding:36px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+.bento-big h3,.bento-card h3{font-size:28px;font-weight:500;letter-spacing:-.02em;margin-bottom:12px}
+.bento-big p,.bento-card p{color:var(--mut);line-height:1.6;font-size:15.5px;max-width:420px}
+.bento-col{display:grid;gap:22px}
+.bento-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px}
+.icon-sq{width:54px;height:54px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:24px;color:#000;margin-bottom:22px}
+/* process */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:250px}
+.step-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;color:var(--mut)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a3a3a}.dots i.on{background:var(--lime)}
+.step h3{font-size:20px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
+.step p{color:var(--mut);font-size:14.5px;line-height:1.6}
+.center-cta{text-align:center;margin-top:44px}
+/* about */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.about-visual{aspect-ratio:1/1.05;border-radius:24px;border:1px solid #222;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#151515 0 2px,#0d0d0d 2px 14px);display:grid;place-items:center}
+.about-visual:before{content:"";position:absolute;width:70%;height:60%;top:-20%;right:-20%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.32)}
+.about-visual .mono{position:relative;font-size:120px;font-weight:800;letter-spacing:-.05em;color:#fff}
+.about-visual .mono em{color:var(--lime);font-style:normal}
+.about h2{text-align:left;margin-top:0}
+.kicker{color:var(--lime);font-size:17px;font-weight:600;letter-spacing:.06em;margin-bottom:18px}
+.about p{color:#d6d6d6;font-size:17px;line-height:1.65;margin-bottom:20px;max-width:560px}
+.socials{display:flex;gap:12px;margin:30px 0}
+.socials a{width:48px;height:48px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800;font-size:14px;transition:.2s}
+.socials a:hover{transform:translateY(-3px)}
+/* stats */
+.stats{text-align:center}
+.stats h2{margin-bottom:70px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat b{font-size:clamp(48px,5.5vw,76px);font-weight:600;letter-spacing:-.04em;display:block}
+.stat span{color:var(--mut);font-size:16px}
+/* proof cards */
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proof-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
+.proof-card .who{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:600;font-size:16px}
+.proof-card .who span{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800}
+.proof-card p{color:#d6d6d6;line-height:1.65;font-size:15.5px}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;position:relative}
+.price.pop{border-color:var(--lime)}
+.price .plan{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.spots{border:1px solid #2a2a2a;border-radius:999px;padding:6px 14px;font-size:12.5px;display:inline-flex;gap:7px;align-items:center}
+.price .amount{font-size:56px;font-weight:600;letter-spacing:-.04em;margin:26px 0 6px}
+.price .amount small{font-size:17px;color:var(--mut);font-weight:400;letter-spacing:0}
+.price .for{color:var(--mut);margin-bottom:28px;font-size:15px}
+.price ul{list-style:none;margin:26px 0 34px;display:grid;gap:15px;color:#e5e5e5;font-size:15px;flex:1}
+.price li:before{content:"✦";color:var(--lime);margin-right:12px}
+.price .btn{width:100%}
+.price .alt{text-align:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.price .alt a{color:var(--lime)}
+/* contact */
+.contact-panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact-panel h2{margin:24px 0 16px}
+.contact-panel .sub{font-size:16px}
+.contact-meta{margin-top:70px;display:grid;gap:26px;font-size:15px}
+.contact-meta b{display:block;font-size:16px;margin-bottom:8px}
+.contact-meta a{color:var(--mut)}
+.contact-meta a:hover{color:var(--lime)}
+.contact-visual{border-radius:20px;background:#050505;border:1px solid #1c1c1c;position:relative;overflow:hidden;min-height:420px;background-image:repeating-linear-gradient(45deg,#131313 0 2px,#0b0b0b 2px 14px)}
+.contact-visual:before{content:"";position:absolute;width:65%;height:60%;bottom:-25%;right:-15%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.3)}
+.contact-visual .inner{position:absolute;inset:auto 28px 28px 28px;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:16px;padding:22px}
+.contact-visual .inner b{font-size:20px;display:block;margin-bottom:8px}
+.contact-visual .inner p{color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:18px}
+/* faq */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 28px}
+summary{cursor:pointer;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"⌄";color:var(--lime);font-size:20px;line-height:1}
+details p{color:var(--mut);line-height:1.65;margin-top:16px;font-size:15px}
+/* footer */
+footer{margin-top:120px;border-top:1px solid #1a1a1a;padding:76px 0 34px;text-align:center}
+footer .logo{justify-content:center;font-size:20px}
+footer .tag{color:var(--mut);max-width:420px;margin:24px auto 34px;line-height:1.6}
+.foot-links{display:flex;gap:30px;justify-content:center;margin-bottom:38px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--lime)}
+footer .socials{justify-content:center;margin:0 0 70px}
+.foot-bar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#d4d4d4;font-size:14px;text-align:left}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+ nav{left:14px;right:14px;transform:none;justify-content:space-between;padding:8px 14px;gap:10px}
+ .nav-links,.btn-nav{display:none}
+ .burger{display:block}
+ nav.open{flex-wrap:wrap;border-radius:24px}
+ nav.open .nav-links{display:flex;flex-direction:column;width:100%;padding:14px 6px;gap:16px}
+ .hero{padding:140px 0 70px}
+ .hero-grid,.svc,.bento,.about-grid,.contact-panel{grid-template-columns:1fr}
+ .hero-grid{gap:44px}
+ .work-grid{grid-template-columns:1fr}
+ .process-grid,.stats-grid{grid-template-columns:1fr 1fr}
+ .price-grid,.proof-grid{grid-template-columns:1fr}
+ .svc{padding:34px 26px;top:86px;min-height:0;gap:30px}
+ .svc-visual{min-height:220px}
+ section{padding:76px 0 10px}
+ .contact-panel{padding:34px 26px}
+ .contact-meta{margin-top:40px}
+ .bento-big{min-height:420px}
+ h1{font-size:46px}
 }
-.p-info h3{transition:color .25s}
-.project:hover .p-info h3{color:var(--lime)}
-.tags span{transition:all .2s}
-.project:hover .tags span{border-color:rgba(200,241,105,.35);color:var(--text)}
-/* services: lime sweep */
-.service{overflow:hidden;z-index:0}
-.service::before{content:"";position:absolute;inset:0;background:var(--lime);z-index:-1;
-  transform:scaleY(0);transform-origin:bottom;transition:transform .38s cubic-bezier(.22,.8,.32,1)}
-.service:hover::before{transform:scaleY(1)}
-.service:hover{background:transparent}
-.service:hover h3,.service:hover p,.service:hover .no,.service:hover .go{color:var(--ink)}
-.service h3,.service p,.service .no,.service .go{transition:color .3s}
-.service:hover .go{transform:translate(4px,-4px) rotate(45deg)}
-/* process: cream poster section */
-#process{padding-top:clamp(56px,8vh,88px)!important;background:var(--cream);color:var(--ink);border-radius:clamp(28px,4vw,52px);
-  margin:0 auto clamp(10px,2vh,24px);width:min(1320px,calc(100% - 20px));
-  padding-left:clamp(22px,4vw,56px);padding-right:clamp(22px,4vw,56px)}
-#process .eyebrow{color:#5c7a12}#process .eyebrow::before{background:#5c7a12}
-#process h2 .lime{color:#5c7a12}
-#process .sub{color:#4c4f45}
-#process .step{background:#fffdf4;border-color:rgba(10,12,5,.12);color:var(--ink);
-  box-shadow:0 24px 50px -34px rgba(10,12,5,.45)}
-#process .step:nth-child(1){transform:rotate(-1.1deg)}
-#process .step:nth-child(2){transform:translateY(16px)}
-#process .step:nth-child(3){transform:rotate(1.1deg)}
-#process .step:hover{transform:rotate(0) translateY(-6px);border-color:rgba(92,122,18,.5)}
-#process .step .big{-webkit-text-stroke:1.5px rgba(92,122,18,.65)}
-#process .step p{color:#4c4f45}
-/* pricing tape + tilt */
-.price-card.popular{transform:rotate(-1deg)}
-.price-card.popular::before{content:"";position:absolute;top:-2px;left:50%;width:110px;height:26px;
-  transform:translateX(-50%) rotate(-2deg);background:rgba(200,241,105,.5);
-  border-left:1px dashed rgba(10,12,5,.25);border-right:1px dashed rgba(10,12,5,.25);z-index:2}
-@media(min-width:1024px){.price-card.popular:hover{transform:rotate(0) translateY(-6px) scale(1.015)}}
-.price{font-variant-numeric:tabular-nums}
-/* reverse lime marquee before CTA */
-.marquee.lime-band{background:var(--lime);color:var(--ink);border:0;
-  transform:rotate(-1.6deg) scale(1.03);margin:clamp(30px,6vh,64px) 0 0;
-  box-shadow:0 30px 70px -34px rgba(200,241,105,.55)}
-.marquee.lime-band .marquee-track{animation-direction:reverse;animation-duration:24s}
-.marquee.lime-band span i{color:var(--ink)}
-.marquee.lime-band .ghost{color:transparent;-webkit-text-stroke:1.2px rgba(10,12,5,.75)}
-/* faq + footer */
-.faq-item{transition:border-color .25s,transform .25s}
-.faq-item:hover{transform:translateX(6px)}
-.foot-name{background:linear-gradient(100deg,rgba(255,255,255,.14) 20%,var(--lime) 50%,rgba(255,255,255,.14) 80%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-stroke:0;color:transparent;animation:sheen 7s ease-in-out infinite}
-@keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
-/* custom cursor (fine pointer only) */
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:120;
-  border-radius:50%;opacity:0}
-.cursor-dot{width:7px;height:7px;background:var(--lime);transform:translate(-50%,-50%)}
-.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(200,241,105,.65);
-  transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s}
-.cursor-ring.big{width:64px;height:64px;background:rgba(200,241,105,.1)}
-@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
-@media(max-width:960px){
-  .spin-badge{width:92px;height:92px;top:118px;right:14px}
-  .sticker{margin-left:0;margin-top:14px}
-  #process .step{transform:none}
-  .project .ghost-no{font-size:96px;top:-14px}
-}
-@media(max-width:680px){
-  .card-actions .like-this{flex:1 1 100%;order:5}
-  .card-actions .preview{flex:1 1 auto}
-  .p-index{flex-wrap:wrap;row-gap:8px}
-  .live{white-space:nowrap}
-  header{top:10px;width:calc(100% - 16px)}
-  header .wrap{padding-left:14px;padding-right:14px}
-  .spin-badge{display:none}
-  .h1-pill{width:1.5em}
-  .faq-item:hover{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .spin-badge svg,.foot-name,.scroll-hint i{animation:none!important}
-  .project,.price-card.popular,#process .step{transform:none!important}
-}
+@media(max-width:520px){.process-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.hero-btns .btn{flex:1}.chip2{display:none}}
 </style>
 </head>
 <body>
-<div class="glow"></div><div class="noise"></div><div id="progress"></div>
+<nav id="nav">
+  <a class="logo" href="/"><span class="logo-mark">M</span>Moinul Studio</a>
+  <div class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></div>
+  <a class="btn btn-lime btn-nav" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="/" aria-label="Moinul Studio — home"><img class="logo-mark-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d08' stroke='%23ffffff2e'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23c8f169' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="Moinul Studio logo" width="30" height="30">Moinul&nbsp;<small>Studio</small></a>
-    <nav class="nav-links">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a>
-      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="nav-email" href="mailto:moinulislammohabbat723@gmail.com?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
-      <a class="nav-cta" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a>
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="badge"><span class="dot"></span>Available for new projects — demo first</span>
+    <h1>Websites That<br>Grow <span class="lime">Brands.</span></h1>
+    <p class="sub">Clean, mobile-first landing pages, creator portfolios and lightweight web tools — built for speed, trust &amp; sales, deployed fast on global cloud networks, with zero bloat.</p>
+    <div class="hero-btns">
+      <a class="btn btn-lime" href="#work">View Work</a>
+      <a class="btn btn-dark" href="#pricing">See Pricing</a>
+    </div>
+    <div class="proof">
+      <div class="avatars"><span>M</span><span>11</span><span class="plus">✓</span></div>
+      <div><div class="stars">★★★★★</div><p>11 live products shipped &amp; running</p></div>
     </div>
   </div>
-</header>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div>
+      <h3>Your brand,<br><em>live in 48–72h.</em></h3>
+      <p>See a real homepage demo first. Pay only when you love it.</p>
+      <span class="mock-btn">Start a Project</span></div>
+    <div class="chip chip1"><b>48–72h</b>delivery, demo first</div>
+    <div class="chip chip2"><b>0% bloat</b>100% custom code</div>
+  </div>
+</div></header>
 
-<main id="top">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <div class="spin-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">MOINUL STUDIO • LIVE PRODUCTS • </textPath></text></svg><span class="core">✦</span></div>
-    <div class="hero-top">
-      <span class="badge"><span class="pulse"></span>Available for Q1 2027 projects</span>
-      <span class="loc">WEB DESIGN &amp; MICRO-SAAS — DHAKA / WORLDWIDE</span>
-    </div>
-    <h1>
-      <span class="row"><span>Websites</span></span>
-      <span class="row"><span class="outline">built for</span></span>
-      <span class="row"><span class="lime">sales</span><span class="dot">.</span><span class="h1-pill" aria-hidden="true"></span></span>
-    </h1>
-    <div class="hero-sub">
-      <p>I design and launch <b>clean, mobile-first landing pages, creator portfolios and lightweight web tools</b> — built for speed, trust &amp; sales, deployed fast on global cloud networks, with zero bloat.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
-        <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub" class="btn btn-ghost" style="padding:0;width:50px;height:50px;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
-      </div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true"><i></i>SCROLL — 11 LIVE PRODUCTS BELOW</div>
-    <div class="hero-stats reveal">
-      <div><b>48–72<i>h</i></b><small>delivery, demo first</small></div>
-      <div><b>Free</b><small>live homepage demo</small></div>
-      <div><b>Edge</b><small>Cloudflare global hosting</small></div>
-      <div><b>0<i>%</i></b><small>bloat — 100% custom</small></div>
+<section id="services"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Services</span>
+    <h2>Our best Services</h2>
+    <p>Everything you need to launch, sell and grow online — hand-crafted, dependency-light code on Cloudflare's global edge.</p></div>
+  <div class="svc reveal"><div><span class="svc-num">/01</span><h3>Landing Pages &amp; Portfolios</h3>
+    <p>One clear action on every screen. Designed for the phone in their hand, written to convert visitors into customers, subscribers and bookings.</p>
+    <a class="btn btn-dark" href="#pricing">Book a Page</a></div>
+    <div class="svc-visual"><div class="big">One page.<br><em>One clear action.</em></div></div></div>
+  <div class="svc reveal"><div><span class="svc-num">/02</span><h3>Link-in-Bio Pages</h3>
+    <p>Replace Linktree with your own brand — your colors, your domain, your rules. Every link, video and offer in one fast page your audience actually opens.</p>
+    <a class="btn btn-dark" href="#pricing">Book a Page</a></div>
+    <div class="svc-visual"><div class="big">Your brand,<br><em>not Linktree's.</em></div></div></div>
+  <div class="svc reveal"><div><span class="svc-num">/03</span><h3>Web Tools, Apps &amp; Extensions</h3>
+    <p>Calculators, dashboards, AI tools, Android apps and Chrome extensions your audience uses every day — real working products, not mockups.</p>
+    <a class="btn btn-dark" href="#work">See Products</a></div>
+    <div class="svc-visual"><div class="big">Tools people<br><em>open daily.</em></div></div></div>
+  <div class="svc reveal"><div><span class="svc-num">/04</span><h3>Edge Deployment</h3>
+    <p>Cloudflare Pages &amp; Workers, free SSL, your domain — you own everything, no lock-in, no monthly rent to me.</p>
+    <a class="btn btn-dark" href="#process">How It Works</a></div>
+    <div class="svc-visual"><div class="big">Live worldwide.<br><em>Yours forever.</em></div></div></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Projects</span>
+    <h2>Selected Live Work</h2>
+    <p>Real products, designed, built and deployed end-to-end. See one you like? Tap “I want one like this” and I'll build your version as a free demo.</p></div>
+  <div class="filters">
+    <button class="filter on" data-f="all">All</button>
+    <button class="filter" data-f="web">Websites &amp; Tools</button>
+    <button class="filter" data-f="apps">Apps &amp; Extensions</button>
+    <button class="filter" data-f="ai">AI Tools</button>
+  </div>
+  <div class="work-grid">
+      <article class="work reveal" data-cat="web">
+        <div class="work-visual"><div class="work-top"><span>01 / REAL-TIME CHAT</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">● Stranger connected<br>Dhaka ⇄ Berlin<br>Text &amp; video ready</div></div>
+        <div class="work-body"><h3>StranMeet</h3><p>Anonymous worldwide real-time stranger chat — instant pairing, text &amp; video, no sign-up. Powered by edge cloud technology.</p>
+        <div class="tags"><span>HTML / CSS / JS</span><span>Cloudflare Workers</span><span>WebSockets</span></div><div class="work-links"><a href="https://stranmeet.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20StranMeet%20on%20your%20portfolio.%20I%20want%20a%20real-time%20chat%20/%20community%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="web">
+        <div class="work-visual"><div class="work-top"><span>02 / FINTECH DASHBOARD</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">USD WALLET  $2,480<br>BDT WALLET  ৳96,300<br>▲ fees estimated</div></div>
+        <div class="work-body"><h3>PayBridge Global</h3><p>Free multi-currency wallet tracker, fee estimator &amp; invoicing for freelancers — USD, EUR, GBP &amp; BDT.</p>
+        <div class="tags"><span>Cloudflare Pages</span><span>Fee Estimator</span><span>Invoicing</span></div><div class="work-links"><a href="https://paybridge-global.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20PayBridge%20Global%20on%20your%20portfolio.%20I%20want%20a%20dashboard%20/%20calculator%20tool%20website%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="web">
+        <div class="work-visual"><div class="work-top"><span>03 / WEB TOOL</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">▶ Shorts clip · SAVED<br>▶ Reels clip · SAVED<br>▶ TikTok clip · SAVED</div></div>
+        <div class="work-body"><h3>Save2Offline</h3><p>Fetch, trim &amp; organize Shorts, Reels and TikTok videos into an offline vault — web app &amp; Telegram Mini App.</p>
+        <div class="tags"><span>Web App</span><span>Telegram Mini App</span><span>Cloud API</span></div><div class="work-links"><a href="https://save2offline-web.moinulislammohabbat723.workers.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Save2Offline%20on%20your%20portfolio.%20I%20want%20a%20fast%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="ai">
+        <div class="work-visual"><div class="work-top"><span>04 / AI TOOL</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">https://any-website.com<br>&lt;section class="hero"&gt;<br>Clean code, from scratch</div></div>
+        <div class="work-body"><h3>ReforgeUI</h3><p>AI tool that turns any public website URL into brand-new, clean, responsive HTML &amp; CSS — written from scratch, ready to download.</p>
+        <div class="tags"><span>AI / Gemini</span><span>Cloudflare Workers</span><span>Code Generator</span></div><div class="work-links"><a href="https://reforgeui.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReforgeUI%20on%20your%20portfolio.%20I%20want%20an%20AI%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="apps">
+        <div class="work-visual"><div class="work-top"><span>05 / CUBE SOLVER APP</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">● Solved in 19 moves<br>Step-by-step playback<br>Offline · no sign-up</div></div>
+        <div class="work-body"><h3>CubeSolve</h3><p>Puzzle solver website + Android app — 15 puzzles: real solvers for 3×3, 2×2, Pyraminx, Skewb and Ivy with paint/scan input and step-by-step moves, virtual play up to 9×9, pro timer with records, patterns and lessons. Works offline, no sign-up.</p>
+        <div class="tags"><span>PWA + Android</span><span>5 Solvers</span><span>15 Puzzles</span></div><div class="work-links"><a href="https://cubesolve-01p.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk" target="_blank" rel="noopener">⬇ Download APK</a><a href="https://github.com/moinul-dev/cubesolve" target="_blank" rel="noopener">GitHub ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20CubeSolve%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20%2F%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="apps">
+        <div class="work-visual"><div class="work-top"><span>06 / CHROME EXTENSION</span><span class="live">● CHROME + BRAVE</span></div>
+        <div class="work-lines">● Mobile + desktop together<br>One click phone frame<br>Sync scroll</div></div>
+        <div class="work-body"><h3>DualView</h3><p>Browser extension that shows any website's mobile and desktop views at the same time — one click drops a realistic phone frame on the page. True mobile mode: sites load as a real phone, not a squeezed desktop. 24 device presets, synced scroll, works offline, no tracking.</p>
+        <div class="tags"><span>True Mobile Mode</span><span>24 Device Presets</span><span>Offline · No Tracking</span></div><div class="work-links"><a href="https://cubesolve-01p.pages.dev/dualview-privacy" target="_blank" rel="noopener">Privacy ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20DualView%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="ai">
+        <div class="work-visual"><div class="work-top"><span>07 / AI SEO TEAM</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">SEO score /100<br>A Auditor · F Fixer<br>W Writer · 12 languages</div></div>
+        <div class="work-body"><h3>TrioForge AI</h3><p>A 3-agent AI SEO team anyone in the world can use free, no login: an Auditor that really checks your live site and scores it /100, a Fixer that writes copy-paste fix code, and a Writer that drafts content briefs in 12 languages. No fake numbers, ever.</p>
+        <div class="tags"><span>AI Agents</span><span>Cloudflare Workers AI</span><span>12 Languages</span></div><div class="work-links"><a href="https://trioforge-ai.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TrioForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="ai">
+        <div class="work-visual"><div class="work-top"><span>08 / AI RESEARCH TOOL</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">AI RESEARCH REPORT<br>⬇ PDF   ⬇ Excel<br>বাংলা / EN</div></div>
+        <div class="work-body"><h3>ReportForge AI</h3><p>Type any topic, get a structured AI research report in Bangla or English — summary, key findings, pros &amp; cons, risks, recommendations and next steps. Download as PDF or Excel. Free, no login, works offline as an app.</p>
+        <div class="tags"><span>AI Reports</span><span>Bangla + English</span><span>PDF · Excel</span></div><div class="work-links"><a href="https://reportforge-ai.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReportForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="apps">
+        <div class="work-visual"><div class="work-top"><span>09 / CHROME EXTENSION</span><span class="live">● CHROME + BRAVE</span></div>
+        <div class="work-lines">new tab — workspace<br>Home · Work · Learning<br>Ctrl+Shift+Y save</div></div>
+        <div class="work-body"><h3>BoardLoft</h3><p>Bookmark manager for Chrome, Edge &amp; Brave that turns the new tab into a visual workspace — pages and colour-coded boards, smooth drag &amp; drop, Ctrl+Shift+Y quick save, smart search, privacy blur, import &amp; JSON backup, trash restore. Free, 100% local, no login or tracking.</p>
+        <div class="tags"><span>Pages &amp; Boards</span><span>Quick Save</span><span>Privacy Blur</span></div><div class="work-links"><a href="https://boardloft.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/boardloft" target="_blank" rel="noopener">GitHub ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20BoardLoft%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="apps">
+        <div class="work-visual"><div class="work-top"><span>10 / ANDROID VPN APP</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">⏻ Tap to connect<br>Live traffic graph<br>Split tunneling · speed test</div></div>
+        <div class="work-body"><h3>Vexlo</h3><p>Free VPN app for Android with one-tap OpenVPN connection to free public relays worldwide — live traffic graph, locations with ping, ad-blocking DNS, custom DNS, split tunneling, speed test and data usage history. No account, no ads.</p>
+        <div class="tags"><span>OpenVPN</span><span>Free Relays</span><span>No Account</span></div><div class="work-links"><a href="https://getvexlo.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vexlo%20on%20your%20portfolio.%20I%20want%20an%20Android%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+      <article class="work reveal" data-cat="ai">
+        <div class="work-visual"><div class="work-top"><span>11 / AI LANGUAGE MODEL</span><span class="live">● LIVE</span></div>
+        <div class="work-lines">বাংলা শিখছে, এক টোকেন করে।<br>13.6M params · real loss curve<br>Raw samples · no hype</div></div>
+        <div class="work-body"><h3>MoinulLM</h3><p>A tiny Bangla language model trained from scratch — 13.6M-parameter transformer, own BPE tokenizer, Bangla Wikipedia data (CC BY-SA), free CPU training. The demo shows the real loss curve and raw sample outputs. Honest numbers, no hype: it writes Bangla-like text, it is not ChatGPT.</p>
+        <div class="tags"><span>13.6M Params</span><span>Trained From Scratch</span><span>Open Data</span></div><div class="work-links"><a href="https://moinullm.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/moinullm" target="_blank" rel="noopener">GitHub ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MoinulLM%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      </article>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Why us</span>
+    <h2>More than just a pretty page.</h2>
+    <p>Every screen is shaped with intention — from the first headline to the button your visitor taps.</p></div>
+  <div class="bento">
+    <div class="bento-big reveal"><div class="inner"><h3>Demo-First, Always</h3>
+      <p>You approve a real, working homepage on your own phone before spending a dollar. No deposits on promises, no surprises at delivery.</p></div></div>
+    <div class="bento-col">
+      <div class="bento-card reveal"><div class="icon-sq">⚡</div><h3>Fast Turnaround</h3>
+        <p>Link-in-bio in 24 hours. Landing pages and portfolios in 48–72 hours, with updates on WhatsApp while I build.</p></div>
+      <div class="bento-card reveal"><div class="icon-sq">◎</div><h3>Built to Convert</h3>
+        <p>Mobile-first layouts, one clear action per screen, and copy written around what your audience actually does next.</p></div>
+      <div class="bento-card reveal"><div class="icon-sq">⬢</div><h3>You Own Everything</h3>
+        <p>Your domain, your hosting, your code — free SSL on Cloudflare's global edge, no lock-in and no monthly rent to me.</p></div>
     </div>
   </div>
+</div></section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>Landing Pages <i>✦</i></span><span class="ghost">Portfolios <i>✦</i></span><span>Web Tools <i>✦</i></span><span class="ghost">Micro-SaaS <i>✦</i></span><span>Link-in-Bio <i>✦</i></span><span class="ghost">Dashboards <i>✦</i></span>
-    </div>
+<section id="process"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Process</span>
+    <h2>From Idea to Live Site.</h2>
+    <p>See it live before you spend a dollar — a simple, honest workflow from first message to launch day.</p></div>
+  <div class="process-grid">
+    <div class="step reveal"><div class="step-top"><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span>01</span></div>
+      <h3>Free Live Demo</h3><p>Send your brand name or channel link. I build a real homepage demo and host it live for your phone.</p></div>
+    <div class="step reveal"><div class="step-top"><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></span><span>02</span></div>
+      <h3>Approve &amp; Start</h3><p>Love the demo? 50% upfront starts the full build. If not, you keep the link and owe nothing.</p></div>
+    <div class="step reveal"><div class="step-top"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>03</span></div>
+      <h3>Fast Build</h3><p>Designed, written and polished in 48–72 hours, with progress updates on WhatsApp.</p></div>
+    <div class="step reveal"><div class="step-top"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>04</span></div>
+      <h3>Launch &amp; Own It</h3><p>Final 50% on delivery. Live on your own domain with free SSL — fully yours, forever.</p></div>
   </div>
+  <div class="center-cta reveal"><a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a></div>
+</div></section>
 
-  <!-- WORK -->
-  <section id="work" class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Selected Work</div>
-        <h2>Live products,<br><span class="outline">not mockups.</span></h2>
-      </div>
-      <p class="sub">Real products, designed, built and deployed end-to-end. See one you like? Tap <b>“I want one like this”</b> and I'll build your version as a free demo.</p>
+<section id="about" class="about"><div class="wrap about-grid">
+  <div class="about-visual reveal" aria-hidden="true"><div class="mono">M<em>.</em></div></div>
+  <div class="reveal">
+    <h2>About Us</h2>
+    <div class="kicker">MOINUL STUDIO</div>
+    <p>I'm Moinul Islam — I design and launch clean, fast websites, landing pages and micro-SaaS tools for creators, freelancers and small brands, from Dhaka to the world.</p>
+    <p>Everything above is real and running: chat platforms, fintech dashboards, AI tools, browser extensions and Android apps — built end-to-end, deployed on global cloud networks, with zero bloat.</p>
+    <div class="socials">
+      <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+      <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      <a href="mailto:moinulislammohabbat723@gmail.com?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a>
     </div>
-
-    <div class="work-list">
-      <!-- StranMeet -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">01 / REAL-TIME CHAT <span class="live"><i></i>LIVE</span></div>
-          <h3>StranMeet</h3>
-          <p class="desc">Anonymous worldwide real-time stranger chat — instant pairing, text &amp; video, no sign-up. Powered by edge cloud technology.</p>
-          <div class="tags"><span>HTML / CSS / JS</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>WebSockets</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://stranmeet.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20StranMeet%20on%20your%20portfolio.%20I%20want%20a%20real-time%20chat%20/%20community%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">stranmeet.pages.dev</span></div>
-          <div class="chat">
-            <div class="bubble them">Hey! Where are you chatting from? 👋</div>
-            <div class="bubble me">Dhaka, Bangladesh. You?</div>
-            <div class="bubble them">Berlin! Small world 😄</div>
-          </div>
-          <div class="chat-meta"><span class="on">● Stranger connected</span><span>Worldwide</span><span>Video ready</span></div>
-        </div></div>
-      </article>
-
-      <!-- PayBridge -->
-      <article class="project flip reveal">
-        <div class="p-info">
-          <div class="p-index">02 / FINTECH DASHBOARD <span class="live"><i></i>LIVE</span></div>
-          <h3>PayBridge Global</h3>
-          <p class="desc">Free multi-currency wallet tracker, fee estimator &amp; invoicing for freelancers — USD, EUR, GBP &amp; BDT.</p>
-          <div class="tags"><span>Cloudflare Pages</span><span>Fee Estimator</span><span>Invoicing</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://paybridge-global.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20PayBridge%20Global%20on%20your%20portfolio.%20I%20want%20a%20dashboard%20/%20calculator%20tool%20website%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">paybridge-global.pages.dev</span></div>
-          <div class="wallet-row">
-            <div class="wallet"><small>USD WALLET</small><b>$2,480</b><em>▲ 12.4%</em></div>
-            <div class="wallet"><small>BDT WALLET</small><b>৳96,300</b><em>▲ 8.1%</em></div>
-          </div>
-          <div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:88%"></i><i style="height:100%"></i></div>
-        </div></div>
-      </article>
-
-      <!-- Save2Offline -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">03 / WEB TOOL <span class="live"><i></i>LIVE</span></div>
-          <h3>Save2Offline</h3>
-          <p class="desc">Fetch, trim &amp; organize Shorts, Reels and TikTok videos into an offline vault — web app &amp; Telegram Mini App.</p>
-          <div class="tags"><span>Web App</span><span>Telegram Mini App</span><span>Cloud API</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://save2offline-web.moinulislammohabbat723.workers.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Save2Offline%20on%20your%20portfolio.%20I%20want%20a%20fast%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">save2offline</span></div>
-          <div class="vault">
-            <div class="vault-item"><span class="thumb" style="background:linear-gradient(160deg,#ff5c5c,#8f1d1d)">▶</span><span>Shorts clip<small>Trimmed · 0:42</small></span><span class="dl">SAVED</span></div>
-            <div class="vault-item"><span class="thumb" style="background:linear-gradient(160deg,#b45cf6,#4b1d8f)">▶</span><span>Reels clip<small>Trimmed · 0:31</small></span><span class="dl">SAVED</span></div>
-            <div class="vault-item"><span class="thumb" style="background:linear-gradient(160deg,#3ddc84,#14532d)">▶</span><span>TikTok clip<small>Trimmed · 0:58</small></span><span class="dl">SAVED</span></div>
-          </div>
-        </div></div>
-      </article>
-
-      <!-- ReforgeUI -->
-      <article class="project flip reveal">
-        <div class="p-info">
-          <div class="p-index">04 / AI TOOL <span class="live"><i></i>LIVE</span></div>
-          <h3>ReforgeUI</h3>
-          <p class="desc">AI tool that turns any public website URL into brand-new, clean, responsive HTML &amp; CSS — written from scratch, ready to download.</p>
-          <div class="tags"><span>AI / Gemini</span><span>Cloudflare Workers</span><span>Code Generator</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://reforgeui.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReforgeUI%20on%20your%20portfolio.%20I%20want%20an%20AI%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">reforgeui.pages.dev</span></div>
-          <div class="url-pill">https://any-website.com <b>Generate</b></div>
-          <div class="code-lines"><span class="tag">&lt;section</span> <span class="attr">class="hero"</span><span class="tag">&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Clean code, from scratch<span class="tag">&lt;/h1&gt;</span><br><span class="tag">&lt;/section&gt;</span></div>
-        </div></div>
-      </article>
-
-      <!-- CubeSolve -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">05 / CUBE SOLVER APP <span class="live"><i></i>LIVE</span></div>
-          <h3>CubeSolve</h3>
-          <p class="desc">Puzzle solver website + Android app — 15 puzzles: real solvers for 3×3, 2×2, Pyraminx, Skewb and Ivy with paint/scan input and step-by-step moves, virtual play up to 9×9, pro timer with records, patterns and lessons. Works offline, no sign-up.</p>
-          <div class="tags"><span>PWA + Android</span><span>5 Solvers</span><span>15 Puzzles</span><span>Timer + Patterns</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://cubesolve-01p.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="preview" href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk">⬇ Download APK</a>
-            <a class="preview" href="https://github.com/moinul-dev/cubesolve" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20CubeSolve%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20%2F%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">cubesolve-01p.pages.dev</span></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:230px">
-            <i style="aspect-ratio:1;border-radius:10px;background:#f4f4f0"></i><i style="aspect-ratio:1;border-radius:10px;background:#e53935"></i><i style="aspect-ratio:1;border-radius:10px;background:#43a047"></i>
-            <i style="aspect-ratio:1;border-radius:10px;background:#fb8c00"></i><i style="aspect-ratio:1;border-radius:10px;background:#fdd835"></i><i style="aspect-ratio:1;border-radius:10px;background:#1e88e5"></i>
-            <i style="aspect-ratio:1;border-radius:10px;background:#43a047"></i><i style="aspect-ratio:1;border-radius:10px;background:#f4f4f0"></i><i style="aspect-ratio:1;border-radius:10px;background:#e53935"></i>
-          </div>
-          <div class="chat-meta"><span class="on">● Solved in 19 moves</span><span>Step-by-step</span><span>Offline</span></div>
-        </div></div>
-      </article>
-
-      <!-- DualView -->
-      <article class="project flip reveal">
-        <div class="p-info">
-          <div class="p-index">06 / CHROME EXTENSION <span class="live"><i></i>CHROME + BRAVE</span></div>
-          <h3>DualView</h3>
-          <p class="desc">Browser extension that shows any website's mobile and desktop views at the same time — one click drops a realistic phone frame on the page. True mobile mode: sites load as a real phone (Facebook/YouTube mobile layout, touch), not a squeezed desktop. 24 device presets, synced scroll, works offline, no tracking.</p>
-          <div class="tags"><span>True Mobile Mode</span><span>24 Device Presets</span><span>Offline · No Tracking</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://cubesolve-01p.pages.dev/dualview-privacy" target="_blank" rel="noopener">Privacy <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20DualView%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">any-website.com</span></div>
-          <div style="position:relative;min-height:190px;border:1px solid var(--line);border-radius:12px;background:#0b0d10;padding:18px;overflow:hidden">
-            <div style="height:16px;width:55%;border-radius:5px;background:#262a30"></div>
-            <div style="height:10px;width:72%;border-radius:5px;background:#1a1e24;margin-top:14px"></div>
-            <div style="height:10px;width:64%;border-radius:5px;background:#1a1e24;margin-top:9px"></div>
-            <div style="height:10px;width:40%;border-radius:5px;background:#1a1e24;margin-top:9px"></div>
-            <div style="position:absolute;right:16px;top:14px;width:92px;height:176px;border:3px solid #f4f4f0;border-radius:20px;background:linear-gradient(165deg,#ff8a00,#e91e63 55%,#7b1fa2);padding:12px 10px;box-shadow:0 18px 36px -14px rgba(0,0,0,.8)">
-              <div style="height:8px;width:60%;border-radius:4px;background:rgba(255,255,255,.85)"></div>
-              <div style="height:34px;border-radius:8px;background:rgba(255,255,255,.22);margin-top:14px"></div>
-              <div style="height:34px;border-radius:8px;background:rgba(255,255,255,.22);margin-top:8px"></div>
-              <div style="height:34px;border-radius:8px;background:rgba(255,255,255,.22);margin-top:8px"></div>
-            </div>
-          </div>
-          <div class="chat-meta"><span class="on">● Mobile + desktop together</span><span>One click</span><span>Sync scroll</span></div>
-        </div></div>
-      </article>
-
-      <!-- TrioForge AI -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">07 / AI SEO TEAM <span class="live"><i></i>LIVE</span></div>
-          <h3>TrioForge AI</h3>
-          <p class="desc">A 3-agent AI SEO team anyone in the world can use free, no login: an Auditor that really checks your live site and scores it /100, a Fixer that writes copy-paste fix code, and a Writer that drafts content briefs in 12 languages — plus Search Console CSV opportunities. No fake numbers, ever.</p>
-          <div class="tags"><span>AI Agents</span><span>Cloudflare Workers AI</span><span>12 Languages</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://trioforge-ai.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TrioForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">trioforge-ai.pages.dev</span></div>
-          <div style="display:flex;gap:14px;align-items:center">
-            <div style="width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;background:conic-gradient(#7fd1a8 0 94%,#262a30 94% 100%);position:relative">
-              <span style="position:absolute;inset:9px;border-radius:50%;background:#0b0d10"></span>
-              <b style="position:relative;font-size:19px;color:#f4f4f0;line-height:1">SEO</b>
-              <small style="position:relative;color:#9aa3ad;font-size:10px">score /100</small>
-            </div>
-            <div style="flex:1;display:grid;gap:8px">
-              <div style="display:flex;gap:8px;align-items:center"><i style="width:26px;height:26px;border-radius:8px;background:#14532d;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px">A</i><span style="font-size:13px;color:#e8eaed">Auditor — 20 real checks</span></div>
-              <div style="display:flex;gap:8px;align-items:center"><i style="width:26px;height:26px;border-radius:8px;background:#e8871e;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px">F</i><span style="font-size:13px;color:#e8eaed">Fixer — copy-paste code</span></div>
-              <div style="display:flex;gap:8px;align-items:center"><i style="width:26px;height:26px;border-radius:8px;background:#7c4dbd;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px">W</i><span style="font-size:13px;color:#e8eaed">Writer — 12 languages</span></div>
-            </div>
-          </div>
-          <div class="chat-meta"><span class="on">● Free · No login</span><span>Real checks only</span><span>Worldwide</span></div>
-        </div></div>
-      </article>
-
-      <!-- ReportForge AI -->
-      <article class="project flip reveal">
-        <div class="p-info">
-          <div class="p-index">08 / AI RESEARCH TOOL <span class="live"><i></i>LIVE</span></div>
-          <h3>ReportForge AI</h3>
-          <p class="desc">Type any topic, get a structured AI research report in Bangla or English — summary, key findings, pros &amp; cons, risks, recommendations and next steps. Download it as PDF or Excel, copy it, or keep it in history. Free, no login, works offline as an app.</p>
-          <div class="tags"><span>AI Reports</span><span>Bangla + English</span><span>PDF · Excel</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://reportforge-ai.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReportForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">reportforge-ai.pages.dev</span></div>
-          <div style="background:#fffaf0;border-radius:12px;padding:16px 18px;color:#14100c">
-            <div style="font-size:11px;letter-spacing:.14em;color:#e8871e;font-weight:700">AI RESEARCH REPORT</div>
-            <div style="font-size:17px;font-weight:800;line-height:1.25;margin-top:5px">Solar power in Bangladesh</div>
-            <div style="height:8px;border-radius:4px;background:#e7dcc8;margin-top:12px"></div>
-            <div style="height:8px;width:86%;border-radius:4px;background:#e7dcc8;margin-top:7px"></div>
-            <div style="height:8px;width:70%;border-radius:4px;background:#e7dcc8;margin-top:7px"></div>
-            <div style="display:flex;gap:8px;margin-top:14px">
-              <span style="background:#14100c;color:#fffaf0;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">⬇ PDF</span>
-              <span style="background:#e8871e;color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">⬇ Excel</span>
-              <span style="border:1px solid #d8c9ab;color:#6b5d43;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">বাংলা / EN</span>
-            </div>
-          </div>
-          <div class="chat-meta"><span class="on">● Free · No login</span><span>Topic → Report</span><span>Offline app</span></div>
-        </div></div>
-      </article>
-
-
-      <!-- BoardLoft -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">09 / CHROME EXTENSION <span class="live"><i></i>CHROME + BRAVE</span></div>
-          <h3>BoardLoft</h3>
-          <p class="desc">Bookmark manager for Chrome, Edge &amp; Brave that turns the new tab into a visual workspace — pages and colour-coded boards, smooth drag &amp; drop, Ctrl+Shift+Y quick save, smart search, privacy blur, import &amp; JSON backup, trash restore. Free, 100% local, no login or tracking.</p>
-          <div class="tags"><span>Pages &amp; Boards</span><span>Quick Save</span><span>Privacy Blur</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://boardloft.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="preview" href="https://github.com/moinul-dev/boardloft" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20BoardLoft%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">new tab — BoardLoft workspace</span></div>
-          <div style="border-radius:12px;padding:16px 18px;background:linear-gradient(160deg,#0d1528,#14213d);color:#f1f5f9">
-            <div style="display:flex;gap:7px;margin-bottom:13px">
-              <span style="background:#f59e0b;color:#111827;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px">Home</span>
-              <span style="background:rgba(255,255,255,.12);font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px">Work</span>
-              <span style="background:rgba(255,255,255,.12);font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px">Learning</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-top:3px solid #f59e0b;border-radius:11px;padding:11px 12px">
-                <div style="font-size:12.5px;font-weight:800">Daily</div>
-                <div style="font-size:11.5px;opacity:.75;margin-top:6px;line-height:1.9">YouTube<br>Gmail<br>GitHub</div>
-              </div>
-              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-top:3px solid #10b981;border-radius:11px;padding:11px 12px">
-                <div style="font-size:12.5px;font-weight:800">Client Links 🔒</div>
-                <div style="font-size:11.5px;opacity:.75;margin-top:6px;line-height:1.9">Project A<br>Project B<br>Invoice</div>
-              </div>
-            </div>
-          </div>
-          <div class="chat-meta"><span class="on">● Free · No login</span><span>Ctrl+Shift+Y save</span><span>Local only</span></div>
-        </div></div>
-      </article>
-
-      <!-- Vexlo -->
-      <article class="project reveal">
-        <div class="p-info">
-          <div class="p-index">10 / ANDROID VPN APP <span class="live"><i></i>LIVE</span></div>
-          <h3>Vexlo</h3>
-          <p class="desc">Free VPN app for Android with one-tap OpenVPN connection to free public relays worldwide — live traffic graph, locations with ping, ad-blocking DNS, custom DNS, split tunneling, speed test and data usage history. No account, no ads.</p>
-          <div class="tags"><span>OpenVPN</span><span>Free Relays</span><span>No Account</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://getvexlo.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vexlo%20on%20your%20portfolio.%20I%20want%20an%20Android%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">getvexlo.pages.dev</span></div>
-          <div style="border-radius:12px;padding:18px;background:linear-gradient(160deg,#06121f,#0b2a3a);color:#e8fbff;text-align:center">
-            <div style="font-size:13px;font-weight:800">🇯🇵 Japan · OpenVPN</div>
-            <div style="width:84px;height:84px;margin:16px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5eead4,#0d9488);display:flex;align-items:center;justify-content:center;font-size:34px;color:#04201c">⏻</div>
-            <div style="font-size:12px;opacity:.8">Tap to connect · live traffic graph</div>
-          </div>
-          <div class="chat-meta"><span class="on">● Free · No ads</span><span>Split tunneling</span><span>Speed test</span></div>
-        </div></div>
-      </article>
-
-
-      <!-- MoinulLM -->
-      <article class="project flip reveal">
-        <div class="p-info">
-          <div class="p-index">11 / AI LANGUAGE MODEL <span class="live"><i></i>LIVE</span></div>
-          <h3>MoinulLM</h3>
-          <p class="desc">A tiny Bangla language model trained from scratch — 13.6M-parameter transformer, own BPE tokenizer, Bangla Wikipedia data (CC BY-SA), free CPU training. The demo shows the real loss curve and raw sample outputs at every checkpoint. Honest numbers, no hype: it writes Bangla-like text, it is not ChatGPT.</p>
-          <div class="tags"><span>13.6M Params</span><span>Trained From Scratch</span><span>Open Data</span></div>
-          <div class="card-actions">
-            <a class="preview" href="https://moinullm.pages.dev" target="_blank" rel="noopener">Live Preview <span class="arr">↗</span></a>
-            <a class="preview" href="https://github.com/moinul-dev/moinullm" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-            <a class="like-this" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MoinulLM%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a>
-          </div>
-        </div>
-        <div class="p-visual"><div class="mock" aria-hidden="true">
-          <div class="mock-bar"><i></i><i></i><i></i><span class="url">moinullm.pages.dev</span></div>
-          <div style="background:#f7f0df;border-radius:12px;padding:16px 18px;color:#173d2c">
-            <div style="font-size:11px;letter-spacing:.14em;color:#b96a00;font-weight:700">TINY BANGLA LM · HONEST NUMBERS</div>
-            <div style="font-size:19px;font-weight:800;line-height:1.3;margin-top:6px">বাংলা শিখছে, এক টোকেন করে।</div>
-            <svg viewBox="0 0 300 70" style="width:100%;height:64px;margin-top:10px"><path d="M4 8 C60 14 90 34 140 46 C190 58 250 62 296 64" fill="none" stroke="#175c3a" stroke-width="3" stroke-linecap="round"/><circle cx="296" cy="64" r="4" fill="#e8871e"/></svg>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <span style="background:#173d2c;color:#f7f0df;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">13.6M params</span>
-              <span style="border:1px solid #d8c9ab;color:#6b5d43;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">Real loss curve</span>
-              <span style="border:1px solid #d8c9ab;color:#6b5d43;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px">Raw samples</span>
-            </div>
-          </div>
-          <div class="chat-meta"><span class="on">● Free CPU training</span><span>CC BY-SA data</span><span>No hype</span></div>
-        </div></div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="wrap" style="padding-top:0">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Services</div>
-        <h2>Built like a product,<br><span class="lime">not a template.</span></h2>
-      </div>
-      <p class="sub">Hand-crafted, dependency-light code on Cloudflare's global edge — so your site loads instantly, anywhere on Earth.</p>
-    </div>
-    <div class="services reveal">
-      <a class="service" href="#pricing"><span class="no">/01</span><h3>Landing Pages &amp; Portfolios</h3><p>One clear action on every screen. Designed for the phone in their hand, written to convert.</p><span class="go">↗</span></a>
-      <a class="service" href="#pricing"><span class="no">/02</span><h3>Link-in-Bio Pages</h3><p>Replace Linktree with your own brand — your colors, your domain, your rules.</p><span class="go">↗</span></a>
-      <a class="service" href="#pricing"><span class="no">/03</span><h3>Web Tools, Apps &amp; Extensions</h3><p>Calculators, dashboards, AI tools, Android apps and Chrome extensions your audience uses every day.</p><span class="go">↗</span></a>
-      <a class="service" href="#process"><span class="no">/04</span><h3>Edge Deployment</h3><p>Cloudflare Pages &amp; Workers, free SSL, your domain — you own everything, no lock-in.</p><span class="go">↗</span></a>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process" class="wrap" style="padding-top:0">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Process</div>
-        <h2>See it live before<br>you spend <span class="lime">a dollar.</span></h2>
-      </div>
-      <p class="sub">No deposits on promises. You approve a real, working homepage first — then we build.</p>
-    </div>
-    <div class="process">
-      <div class="step reveal"><span class="free">FREE</span><div class="big">01</div>
-        <h3>Free Live Demo</h3>
-        <p>Send your brand name or channel link. I build a real homepage demo for your brand and host it live so you can open it on your phone.</p></div>
-      <div class="step reveal d1"><div class="big">02</div>
-        <h3>50% Upfront &amp; Fast Build</h3>
-        <p>Love the demo? 50% upfront starts the full build — designed, written and polished in 48–72 hours, with updates on WhatsApp.</p></div>
-      <div class="step reveal d2"><div class="big">03</div>
-        <h3>Launch on Your Domain</h3>
-        <p>Final 50% on delivery. Your site goes live on your own domain with free SSL — fully yours, forever.</p></div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing" class="wrap" style="padding-top:0">
-    <div class="reveal pricing-head">
-      <div class="eyebrow">Pricing</div>
-      <h2>Simple, transparent pricing</h2>
-      <p class="sub">Start with a free live homepage preview. You only pay when you love the design — 50% upfront, 50% on delivery. Swipe to compare packages.</p>
-    </div>
-
-    <div class="plan-tabs reveal" role="tablist" aria-label="Pricing packages">
-      <span id="plan-indicator" aria-hidden="true"></span>
-      <button class="plan-tab" role="tab" aria-selected="false" data-plan-tab="0">Link-in-Bio</button>
-      <button class="plan-tab is-active" role="tab" aria-selected="true" data-plan-tab="1">Landing Page</button>
-      <button class="plan-tab" role="tab" aria-selected="false" data-plan-tab="2">Web Tool</button>
-    </div>
-
-    <div class="pricing reveal" id="pricing-track" aria-label="Pricing cards — swipe or use the tabs above">
-      <div class="price-card" data-plan-card="0">
-        <div class="plan-name">Link-in-Bio</div>
-        <h3>Your brand, not Linktree's.</h3>
-        <div class="price">$39 <small>/ one-time</small></div>
-        <p class="price-note">Free demo first. No hidden fees.</p>
-        <ul>
-          <li>Replace Linktree with your own brand</li>
-          <li>Mobile-first dark or light theme</li>
-          <li>Hosted free on Cloudflare Pages</li>
-          <li>Delivered in 24 hours</li>
-        </ul>
-        <a class="price-btn" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27m%20interested%20in%20the%20Custom%20Link-in-Bio%20package%20(%2439)." target="_blank" rel="noopener">Get Started</a>
-        <a class="email-alt" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Link-in-Bio%20package%20%28%2439%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Link-in-Bio%20package%20%28%2439%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a>
-      </div>
-      <div class="price-card popular is-active" data-plan-card="1">
-        <span class="pop-tag">Most Popular</span>
-        <div class="plan-name">Landing Page / Portfolio</div>
-        <h3>A homepage that sells you.</h3>
-        <div class="price">$79 <small>/ one-time</small></div>
-        <p class="price-note">Free demo first. No hidden fees.</p>
-        <ul>
-          <li>Full custom responsive website</li>
-          <li>Smooth animations &amp; contact buttons</li>
-          <li>Free domain &amp; SSL connection</li>
-          <li>Delivered in 48–72 hours</li>
-        </ul>
-        <a class="price-btn" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20demo%20for%20the%20Landing%20Page%20%2F%20Portfolio%20package%20(%2479)." target="_blank" rel="noopener">Request Free Demo</a>
-        <a class="email-alt" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a>
-      </div>
-      <div class="price-card" data-plan-card="2">
-        <div class="plan-name">Custom Web Tool</div>
-        <h3>Tools your audience uses daily.</h3>
-        <div class="price">$149+ <small>/ project</small></div>
-        <p class="price-note">Scoped together before we start.</p>
-        <ul>
-          <li>Calculators, estimators &amp; dashboards</li>
-          <li>Up to 5 custom designed pages</li>
-          <li>Fast cloud deployment &amp; SEO basics</li>
-          <li>Priority revisions &amp; support</li>
-        </ul>
-        <a class="price-btn" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20discuss%20a%20Custom%20Web%20Tool%20%2F%20Multi-Page%20project%20(%24149%2B)." target="_blank" rel="noopener">Let's Talk</a>
-        <a class="email-alt" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Custom%20Web%20Tool%20project%20%28%24149%2B%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Custom%20Web%20Tool%20project%20%28%24149%2B%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a>
-      </div>
-    </div>
-
-    <div class="plan-dots" aria-hidden="true">
-      <span class="plan-dot" data-plan-dot="0"></span>
-      <span class="plan-dot is-active" data-plan-dot="1"></span>
-      <span class="plan-dot" data-plan-dot="2"></span>
-    </div>
-    <p class="pricing-foot">Free live demo first. 50% upfront, 50% on delivery. You own everything.</p>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="wrap" style="padding-top:0">
-    <div class="reveal pricing-head">
-      <div class="eyebrow">FAQ</div>
-      <h2>Questions, answered</h2>
-    </div>
-    <div class="faq">
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Is the homepage demo really free?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Yes — 100% free, no card, no obligation. I build a live homepage for your brand and send you the link. If you love it, we continue with 50% upfront. If not, you keep the link and owe nothing.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">How fast will my site be ready?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Link-in-bio pages ship in 24 hours. Landing pages and portfolios take 48–72 hours. Custom tools and multi-page sites are scoped together on WhatsApp before we start, so the timeline is agreed upfront.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">What if I want changes?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Every package includes revision rounds until it feels right — text, colors, sections, buttons. Because you approve the free demo first, big surprises are rare; we refine from something you already liked.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Who owns the domain and hosting?<span class="plus">+</span></button>
-        <div class="faq-a"><p>You do — completely. Your site launches on your own domain with free SSL, hosted on Cloudflare's free tier. No monthly rent to me, no lock-in, and the code is yours to keep or move anytime.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIG CTA -->
-  <div class="marquee lime-band" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack2">
-      <span>Let's build yours <i>✦</i></span><span class="ghost">Demo first <i>✦</i></span><span>Pay when you love it <i>✦</i></span><span class="ghost">48–72 hours <i>✦</i></span>
-    </div>
+    <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Get In Touch</a>
   </div>
-  <section class="big-cta wrap" style="padding-bottom:0">
-    <div class="reveal">
-      <div class="eyebrow">Free Demo — No Card, No Risk</div>
-      <h2>Let's build<br><span class="outline">yours</span> <span class="lime">next.</span></h2>
-      <p>Send me your brand name or channel link — I'll build a free live homepage demo so you can see it before spending a single dollar.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
-        <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
-      </div>
-      <div class="email-row">
-        <span class="email-pill">
-          <span id="emailText">moinulislammohabbat723@gmail.com</span>
-          <button class="copy-btn" id="copyEmail" type="button">Copy Email</button>
-        </span>
+</div></section>
+
+<section class="stats"><div class="wrap">
+  <h2 class="reveal">Numbers That Speak Volumes</h2>
+  <div class="stats-grid">
+    <div class="stat reveal"><b data-count="11">0</b><span>Live Products Shipped</span></div>
+    <div class="stat reveal"><b><span data-count="72">0</span>h</b><span>Fastest Full Delivery</span></div>
+    <div class="stat reveal"><b><span data-count="100">0</span>%</b><span>Custom Code, No Templates</span></div>
+    <div class="stat reveal"><b><span data-count="0">0</span>%</b><span>Bloat — Edge Hosted</span></div>
+  </div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Proof</span>
+    <h2>Built, Not Promised.</h2>
+    <p>No stock testimonials — open any product above and judge the work yourself.</p></div>
+  <div class="proof-grid">
+    <div class="proof-card reveal"><div class="who"><span>01</span>Live, not mockups</div>
+      <p>Every project on this page is deployed and openable right now — websites, apps and extensions real people can use today.</p></div>
+    <div class="proof-card reveal"><div class="who"><span>02</span>Demo before dollars</div>
+      <p>Your homepage demo is built and hosted live first. You only pay when you love the design — 50% upfront, 50% on delivery.</p></div>
+    <div class="proof-card reveal"><div class="who"><span>03</span>Honest numbers</div>
+      <p>Real solvers labelled real, play-only labelled play-only, free relays labelled free. The same honesty goes into your project.</p></div>
+    <div class="proof-card reveal"><div class="who"><span>04</span>Yours to keep</div>
+      <p>Domain, hosting and code are yours from day one — move it, change it, or keep building on it anytime.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">Pricing</span>
+    <h2>Simple Pricing.</h2>
+    <p>Start with a free live homepage preview. You only pay when you love the design — 50% upfront, 50% on delivery.</p></div>
+  <div class="price-grid">
+    <div class="price reveal"><div class="plan">Link-in-Bio</div>
+      <div class="amount">$39 <small>/ one-time</small></div>
+      <p class="for">Your brand, not Linktree's. Free demo first, no hidden fees.</p>
+      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27m%20interested%20in%20the%20Custom%20Link-in-Bio%20package%20(%2439)." target="_blank" rel="noopener">Get Started</a>
+      <ul><li>Replace Linktree with your own brand</li><li>Mobile-first dark or light theme</li><li>Hosted free on Cloudflare Pages</li><li>Delivered in 24 hours</li></ul>
+      <p class="alt"><a href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Link-in-Bio%20package%20%28%2439%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Link-in-Bio%20package%20%28%2439%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
+    <div class="price pop reveal"><div class="plan">Landing Page / Portfolio <span class="spots"><span class="dot"></span>Most Popular</span></div>
+      <div class="amount">$79 <small>/ one-time</small></div>
+      <p class="for">A homepage that sells you. Free demo first, no hidden fees.</p>
+      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20demo%20for%20the%20Landing%20Page%20%2F%20Portfolio%20package%20(%2479)." target="_blank" rel="noopener">Get Started</a>
+      <ul><li>Full custom responsive website</li><li>Smooth animations &amp; contact buttons</li><li>Free domain &amp; SSL connection</li><li>Delivered in 48–72 hours</li></ul>
+      <p class="alt"><a href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
+    <div class="price reveal"><div class="plan">Custom Web Tool</div>
+      <div class="amount">$149+ <small>/ project</small></div>
+      <p class="for">Tools your audience uses daily. Scoped together before we start.</p>
+      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20discuss%20a%20Custom%20Web%20Tool%20%2F%20Multi-Page%20project%20(%24149%2B)." target="_blank" rel="noopener">Let's Talk</a>
+      <ul><li>Calculators, estimators &amp; dashboards</li><li>Up to 5 custom designed pages</li><li>Fast cloud deployment &amp; SEO basics</li><li>Priority revisions &amp; support</li></ul>
+      <p class="alt"><a href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20demo%20%E2%80%94%20Custom%20Web%20Tool%20project%20%28%24149%2B%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Custom%20Web%20Tool%20project%20%28%24149%2B%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact-panel reveal">
+    <div><span class="pill">Contact Us</span>
+      <h2>Let's build yours next.</h2>
+      <p class="sub">Send me your brand name or channel link — I'll build a free live homepage demo so you can see it before spending a single dollar.</p>
+      <div class="contact-meta">
+        <div><b>Email</b><a href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ moinulislammohabbat723@gmail.com</a></div>
+        <div><b>WhatsApp</b><a href="https://wa.me/8801618043931" target="_blank" rel="noopener">Chat with Moinul →</a></div>
+        <div><b>Follow</b><div class="socials" style="margin:0">
+          <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+          <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="mailto:moinulislammohabbat723@gmail.com?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a></div></div>
       </div>
     </div>
-    <div class="foot-name" aria-hidden="true">Moinul Studio</div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year">2027</span> Moinul Studio — Web Design &amp; Micro-SaaS</span>
-    <span class="mono">
-      <a href="https://stranmeet.pages.dev" target="_blank" rel="noopener">StranMeet</a> ·
-      <a href="https://paybridge-global.pages.dev" target="_blank" rel="noopener">PayBridge</a> ·
-      <a href="https://reforgeui.pages.dev" target="_blank" rel="noopener">ReforgeUI</a> ·
-      <a href="https://cubesolve-01p.pages.dev" target="_blank" rel="noopener">CubeSolve</a> ·
-      <a href="https://wa.me/8801618043931" target="_blank" rel="noopener">WhatsApp</a>
-    </span>
+    <div class="contact-visual"><div class="inner">
+      <b>Free live demo — no card, no risk</b>
+      <p>Demo first · Pay when you love it · 48–72 hours · You own everything</p>
+      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
+    </div></div>
   </div>
-  <nav class="wrap foot-nav" aria-label="Site sections">
-    <a href="/">Home</a>
-    <a href="/#work">Work</a>
-    <a href="/#services">Services</a>
-    <a href="/#process">Process</a>
-    <a href="/#pricing">Pricing</a>
-    <a href="/#faq">FAQ</a>
-  </nav>
-</footer>
+</div></section>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+<section id="faq"><div class="wrap">
+  <div class="sec-head reveal"><span class="pill">FAQ</span>
+    <h2>Frequently Asked Questions.</h2>
+    <p>Common questions about the demo, timeline, revisions and ownership.</p></div>
+  <div class="faq-list">
+    <details class="reveal"><summary>Is the homepage demo really free?</summary>
+      <p>Yes — 100% free, no card, no obligation. I build a live homepage for your brand and send you the link. If you love it, we continue with 50% upfront. If not, you keep the link and owe nothing.</p></details>
+    <details class="reveal"><summary>How fast will my site be ready?</summary>
+      <p>Link-in-bio pages ship in 24 hours. Landing pages and portfolios take 48–72 hours. Custom tools and multi-page sites are scoped together on WhatsApp before we start, so the timeline is agreed upfront.</p></details>
+    <details class="reveal"><summary>What if I want changes?</summary>
+      <p>Every package includes revision rounds until it feels right — text, colors, sections, buttons. Because you approve the free demo first, big surprises are rare; we refine from something you already liked.</p></details>
+    <details class="reveal"><summary>Who owns the domain and hosting?</summary>
+      <p>You do — completely. Your site launches on your own domain with free SSL, hosted on Cloudflare's free tier. No monthly rent to me, no lock-in, and the code is yours to keep or move anytime.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark">M</span>Moinul Studio</a>
+  <p class="tag">Web design &amp; micro-SaaS for creators, freelancers and small brands — built for speed, trust and sales.</p>
+  <div class="foot-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="socials">
+    <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+    <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+    <a href="mailto:moinulislammohabbat723@gmail.com?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a>
+  </div>
+  <div class="foot-bar"><span>© 2026 Moinul Studio. All rights reserved.</span><span>Built by <b>Moinul Islam</b> · Dhaka / Worldwide</span></div>
+</div></footer>
 
 <script>
-// duplicate marquee for seamless loop
-(function(){var t=document.getElementById('marqueeTrack');t.innerHTML+=t.innerHTML;})();
-// scroll progress
-var prog=document.getElementById('progress');
-addEventListener('scroll',function(){
-  var h=document.documentElement;
-  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-},{passive:true});
-// spotlight on projects
-document.querySelectorAll('.project').forEach(function(el){
-  el.addEventListener('pointermove',function(e){
-    var r=el.getBoundingClientRect();
-    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
-    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
-  });
-});
-// reveal
-var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-// FAQ
-document.querySelectorAll('.faq-item').forEach(function(item){
-  var btn=item.querySelector('.faq-q'),panel=item.querySelector('.faq-a');
-  btn.addEventListener('click',function(){
-    var open=item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(function(o){
-      o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';
-      o.querySelector('.faq-q').setAttribute('aria-expanded','false');
-    });
-    if(!open){item.classList.add('open');panel.style.maxHeight=panel.scrollHeight+'px';
-      btn.setAttribute('aria-expanded','true');}
-  });
-});
-// pricing tabs + swipe
-(function(){
-  var track=document.getElementById('pricing-track');if(!track)return;
-  var tabs=[].slice.call(document.querySelectorAll('[data-plan-tab]'));
-  var cards=[].slice.call(document.querySelectorAll('[data-plan-card]'));
-  var dots=[].slice.call(document.querySelectorAll('[data-plan-dot]'));
-  var indicator=document.getElementById('plan-indicator');
-  var active=1,scrolling=false;
-  function setActive(i){active=i;
-    tabs.forEach(function(t,j){t.classList.toggle('is-active',j===i);t.setAttribute('aria-selected',j===i?'true':'false');});
-    cards.forEach(function(c,j){c.classList.toggle('is-active',j===i);});
-    dots.forEach(function(d,j){d.classList.toggle('is-active',j===i);});
-    indicator.style.transform='translateX('+(i*100)+'%)';}
-  function goTo(i){setActive(i);if(window.innerWidth>=1024)return;
-    var card=cards[i];scrolling=true;
-    track.scrollTo({left:(card.offsetLeft-track.offsetLeft)-(track.clientWidth-card.clientWidth)/2,behavior:'smooth'});
-    setTimeout(function(){scrolling=false;},450);}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){goTo(i);});});
-  cards.forEach(function(c,i){c.addEventListener('mouseenter',function(){if(window.innerWidth>=1024)setActive(i);});});
-  track.addEventListener('mouseleave',function(){if(window.innerWidth>=1024)setActive(1);});
-  cards.forEach(function(c,i){c.addEventListener('click',function(){if(window.innerWidth<1024&&i!==active)goTo(i);});});
-  var ticking=false;
-  track.addEventListener('scroll',function(){
-    if(scrolling||ticking)return;ticking=true;
-    requestAnimationFrame(function(){ticking=false;
-      var center=track.scrollLeft+track.clientWidth/2,best=0,bestDist=1e9;
-      cards.forEach(function(c,i){var d=Math.abs((c.offsetLeft-track.offsetLeft)+c.clientWidth/2-center);
-        if(d<bestDist){bestDist=d;best=i;}});
-      if(best!==active)setActive(best);});
-  },{passive:true});
-  var down=false,startX=0,startScroll=0;
-  track.addEventListener('pointerdown',function(e){
-    if(window.innerWidth>=1024)return;
-    down=true;startX=e.clientX;startScroll=track.scrollLeft;track.classList.add('is-dragging');});
-  window.addEventListener('pointermove',function(e){if(down)track.scrollLeft=startScroll-(e.clientX-startX);});
-  window.addEventListener('pointerup',function(){
-    if(!down)return;down=false;track.classList.remove('is-dragging');goTo(active);});
-  setActive(1);
-  if(window.innerWidth<1024){requestAnimationFrame(function(){
-    var card=cards[1];track.scrollLeft=(card.offsetLeft-track.offsetLeft)-(track.clientWidth-card.clientWidth)/2;});}
-})();
-// copy email
-var toast=document.getElementById('toast'),toastTimer;
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);}
-document.getElementById('copyEmail').addEventListener('click',function(){
-  var email=document.getElementById('emailText').textContent.trim();
-  function done(){showToast('Copied!');}
-  function fallback(){var ta=document.createElement('textarea');ta.value=email;
-    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');done();}catch(e){showToast(email);}ta.remove();}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(email).then(done).catch(fallback);
-  }else fallback();
-});
-document.getElementById('year').textContent=new Date().getFullYear();
-
-// creative layer: marquee 2, ghost numbers, cursor, magnetic, tilt
-(function(){
-  var t2=document.getElementById('marqueeTrack2'); if(t2) t2.innerHTML+=t2.innerHTML;
-  document.querySelectorAll('.project').forEach(function(card,i){
-    var g=document.createElement('span'); g.className='ghost-no'; g.setAttribute('aria-hidden','true');
-    g.textContent=String(i+1).padStart(2,'0'); card.appendChild(g);
-  });
-  var fine=window.matchMedia('(pointer:fine)').matches;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!fine||reduced) return;
-  var dot=document.createElement('div'); dot.className='cursor-dot';
-  var ring=document.createElement('div'); ring.className='cursor-ring';
-  document.body.appendChild(dot); document.body.appendChild(ring);
-  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;
-    dot.style.opacity=1;ring.style.opacity=1;
-    dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});
-  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
-    ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-  document.querySelectorAll('a,button,.service,.faq-q').forEach(function(el){
-    el.addEventListener('pointerenter',function(){ring.classList.add('big');});
-    el.addEventListener('pointerleave',function(){ring.classList.remove('big');});
-  });
-  document.querySelectorAll('.btn,.nav-cta,.like-this').forEach(function(el){
-    el.addEventListener('pointermove',function(e){
-      var r=el.getBoundingClientRect();
-      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';
-    });
-    el.addEventListener('pointerleave',function(){el.style.transform='';});
-  });
-  document.querySelectorAll('.project .mock').forEach(function(mock){
-    var card=mock.closest('.project');
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect();
-      var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
-      mock.style.transform='perspective(900px) rotateY('+(dx*7)+'deg) rotateX('+(-dy*7)+'deg) translateY(-6px)';
-    });
-    card.addEventListener('pointerleave',function(){mock.style.transform='';});
-  });
-})();
-
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const f=btn.dataset.f;
+  document.querySelectorAll('.work').forEach(c=>c.style.display=(f==='all'||c.dataset.cat===f)?'':'none');
+}));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const end=+e.target.dataset.count,t0=performance.now();
+  const tick=t=>{const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 </script>
 </body>
 </html>
