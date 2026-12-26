@@ -100,7 +100,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050608'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23c8f169' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
@@ -469,6 +469,149 @@ footer a:hover{color:var(--lime)}
   html{scroll-behavior:auto}
   .js .reveal,.js h1 .row>span{opacity:1;transform:none}
 }
+
+/* ===== creative studio layer (2026-12-26) ===== */
+:root{--cream:#f2efe4;--ink:#0a0c05}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#07080a}
+::-webkit-scrollbar-thumb{background:#2a2e26;border-radius:99px;border:2px solid #07080a}
+::-webkit-scrollbar-thumb:hover{background:var(--lime)}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  text-transform:none;letter-spacing:-.01em}
+h1 .outline,h2 .outline,.big-cta h2 .outline{font-family:"Instrument Serif",Georgia,serif;
+  font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;
+  color:var(--lime);-webkit-text-stroke:0}
+h1 .outline{font-size:.92em}
+h1 .row{padding-bottom:.1em;margin-bottom:-.1em}
+h2 .outline{font-size:1.04em}
+/* floating pill nav */
+header{top:14px;left:50%;transform:translateX(-50%);right:auto;width:min(1240px,calc(100% - 24px));
+  border:1px solid var(--line2);border-radius:999px;background:rgba(8,9,11,.72);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
+header .wrap{padding-left:22px;padding-right:22px}
+.nav{height:60px}
+.hero{padding-top:calc(74px + clamp(48px,9vh,104px))}
+/* hero stickers */
+.hero{position:relative}
+.spin-badge{position:absolute;top:calc(74px + clamp(150px,24vh,240px));right:var(--pad);
+  width:128px;height:128px;z-index:3;pointer-events:none}
+.spin-badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.spin-badge text{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.32em;fill:var(--muted)}
+.spin-badge .core{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:30px;color:var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sticker{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;
+  font-size:13px;padding:8px 16px;border-radius:999px;transform:rotate(-4deg);
+  box-shadow:0 14px 34px -14px rgba(200,241,105,.7);margin-left:18px;vertical-align:middle;
+  letter-spacing:0;text-transform:none;white-space:nowrap}
+.h1-pill{display:inline-block;width:1.9em;height:.62em;border-radius:999px;vertical-align:baseline;
+  margin-left:.14em;border:2px solid rgba(200,241,105,.65);position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#1a2410,#0b0d08 55%),radial-gradient(circle at 25% 50%,var(--lime) 0 18%,transparent 19%)}
+.h1-pill::after{content:"↗";position:absolute;right:.18em;top:50%;transform:translateY(-52%);
+  font-size:.34em;color:var(--lime);font-style:normal;font-family:Inter,sans-serif;font-weight:800}
+.scroll-hint{display:flex;align-items:center;gap:12px;margin-top:26px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--faint)}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--lime),transparent);
+  display:block;animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+/* buttons shine + magnetic handled in JS */
+.btn,.nav-cta,.like-this,.price-btn{position:relative;overflow:hidden}
+.btn::after,.nav-cta::after,.like-this::after{content:"";position:absolute;top:0;left:-80%;
+  width:55%;height:100%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transition:left .55s ease;pointer-events:none}
+.btn:hover::after,.nav-cta:hover::after,.like-this:hover::after{left:130%}
+/* work: stacked sticky cards (desktop) + ghost numbers */
+.project{box-shadow:0 -18px 50px -30px rgba(0,0,0,.85)}
+.project .ghost-no{position:absolute;right:14px;top:-26px;font-size:150px;font-weight:900;
+  letter-spacing:-.06em;line-height:1;color:transparent;pointer-events:none;z-index:0;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.07)}
+@media(min-width:961px){
+  .work-list{gap:0}
+  .project{position:sticky;top:96px;margin-bottom:34px;min-height:430px}
+  .project:nth-child(odd){transform:rotate(-.35deg)}
+  .project:nth-child(even){transform:rotate(.35deg)}
+  .js .project.reveal{transform:translateY(34px)}
+  .js .project.reveal.in{transform:rotate(0)}
+  .project:hover{border-color:rgba(200,241,105,.45)}
+}
+.p-info h3{transition:color .25s}
+.project:hover .p-info h3{color:var(--lime)}
+.tags span{transition:all .2s}
+.project:hover .tags span{border-color:rgba(200,241,105,.35);color:var(--text)}
+/* services: lime sweep */
+.service{overflow:hidden;z-index:0}
+.service::before{content:"";position:absolute;inset:0;background:var(--lime);z-index:-1;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .38s cubic-bezier(.22,.8,.32,1)}
+.service:hover::before{transform:scaleY(1)}
+.service:hover{background:transparent}
+.service:hover h3,.service:hover p,.service:hover .no,.service:hover .go{color:var(--ink)}
+.service h3,.service p,.service .no,.service .go{transition:color .3s}
+.service:hover .go{transform:translate(4px,-4px) rotate(45deg)}
+/* process: cream poster section */
+#process{padding-top:clamp(56px,8vh,88px)!important;background:var(--cream);color:var(--ink);border-radius:clamp(28px,4vw,52px);
+  margin:0 auto clamp(10px,2vh,24px);width:min(1320px,calc(100% - 20px));
+  padding-left:clamp(22px,4vw,56px);padding-right:clamp(22px,4vw,56px)}
+#process .eyebrow{color:#5c7a12}#process .eyebrow::before{background:#5c7a12}
+#process h2 .lime{color:#5c7a12}
+#process .sub{color:#4c4f45}
+#process .step{background:#fffdf4;border-color:rgba(10,12,5,.12);color:var(--ink);
+  box-shadow:0 24px 50px -34px rgba(10,12,5,.45)}
+#process .step:nth-child(1){transform:rotate(-1.1deg)}
+#process .step:nth-child(2){transform:translateY(16px)}
+#process .step:nth-child(3){transform:rotate(1.1deg)}
+#process .step:hover{transform:rotate(0) translateY(-6px);border-color:rgba(92,122,18,.5)}
+#process .step .big{-webkit-text-stroke:1.5px rgba(92,122,18,.65)}
+#process .step p{color:#4c4f45}
+/* pricing tape + tilt */
+.price-card.popular{transform:rotate(-1deg)}
+.price-card.popular::before{content:"";position:absolute;top:-2px;left:50%;width:110px;height:26px;
+  transform:translateX(-50%) rotate(-2deg);background:rgba(200,241,105,.5);
+  border-left:1px dashed rgba(10,12,5,.25);border-right:1px dashed rgba(10,12,5,.25);z-index:2}
+@media(min-width:1024px){.price-card.popular:hover{transform:rotate(0) translateY(-6px) scale(1.015)}}
+.price{font-variant-numeric:tabular-nums}
+/* reverse lime marquee before CTA */
+.marquee.lime-band{background:var(--lime);color:var(--ink);border:0;
+  transform:rotate(-1.6deg) scale(1.03);margin:clamp(30px,6vh,64px) 0 0;
+  box-shadow:0 30px 70px -34px rgba(200,241,105,.55)}
+.marquee.lime-band .marquee-track{animation-direction:reverse;animation-duration:24s}
+.marquee.lime-band span i{color:var(--ink)}
+.marquee.lime-band .ghost{color:transparent;-webkit-text-stroke:1.2px rgba(10,12,5,.75)}
+/* faq + footer */
+.faq-item{transition:border-color .25s,transform .25s}
+.faq-item:hover{transform:translateX(6px)}
+.foot-name{background:linear-gradient(100deg,rgba(255,255,255,.14) 20%,var(--lime) 50%,rgba(255,255,255,.14) 80%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:0;color:transparent;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+/* custom cursor (fine pointer only) */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:120;
+  border-radius:50%;opacity:0}
+.cursor-dot{width:7px;height:7px;background:var(--lime);transform:translate(-50%,-50%)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(200,241,105,.65);
+  transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s}
+.cursor-ring.big{width:64px;height:64px;background:rgba(200,241,105,.1)}
+@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+@media(max-width:960px){
+  .spin-badge{width:92px;height:92px;top:118px;right:14px}
+  .sticker{margin-left:0;margin-top:14px}
+  #process .step{transform:none}
+  .project .ghost-no{font-size:96px;top:-14px}
+}
+@media(max-width:680px){
+  .card-actions .like-this{flex:1 1 100%;order:5}
+  .card-actions .preview{flex:1 1 auto}
+  .p-index{flex-wrap:wrap;row-gap:8px}
+  .live{white-space:nowrap}
+  header{top:10px;width:calc(100% - 16px)}
+  header .wrap{padding-left:14px;padding-right:14px}
+  .spin-badge{display:none}
+  .h1-pill{width:1.5em}
+  .faq-item:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .spin-badge svg,.foot-name,.scroll-hint i{animation:none!important}
+  .project,.price-card.popular,#process .step{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -491,6 +634,7 @@ footer a:hover{color:var(--lime)}
 <main id="top">
   <!-- HERO -->
   <div class="wrap hero">
+    <div class="spin-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">MOINUL STUDIO • LIVE PRODUCTS • </textPath></text></svg><span class="core">✦</span></div>
     <div class="hero-top">
       <span class="badge"><span class="pulse"></span>Available for Q1 2027 projects</span>
       <span class="loc">WEB DESIGN &amp; MICRO-SAAS — DHAKA / WORLDWIDE</span>
@@ -498,7 +642,7 @@ footer a:hover{color:var(--lime)}
     <h1>
       <span class="row"><span>Websites</span></span>
       <span class="row"><span class="outline">built for</span></span>
-      <span class="row"><span class="lime">sales</span><span class="dot">.</span></span>
+      <span class="row"><span class="lime">sales</span><span class="dot">.</span><span class="h1-pill" aria-hidden="true"></span></span>
     </h1>
     <div class="hero-sub">
       <p>I design and launch <b>clean, mobile-first landing pages, creator portfolios and lightweight web tools</b> — built for speed, trust &amp; sales, deployed fast on global cloud networks, with zero bloat.</p>
@@ -508,6 +652,7 @@ footer a:hover{color:var(--lime)}
         <a class="btn btn-ghost" href="mailto:moinulislammohabbat723@gmail.com?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ Email Me</a>
       </div>
     </div>
+    <div class="scroll-hint" aria-hidden="true"><i></i>SCROLL — 11 LIVE PRODUCTS BELOW</div>
     <div class="hero-stats reveal">
       <div><b>48–72<i>h</i></b><small>delivery, demo first</small></div>
       <div><b>Free</b><small>live homepage demo</small></div>
@@ -963,6 +1108,11 @@ footer a:hover{color:var(--lime)}
   </section>
 
   <!-- BIG CTA -->
+  <div class="marquee lime-band" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack2">
+      <span>Let's build yours <i>✦</i></span><span class="ghost">Demo first <i>✦</i></span><span>Pay when you love it <i>✦</i></span><span class="ghost">48–72 hours <i>✦</i></span>
+    </div>
+  </div>
   <section class="big-cta wrap" style="padding-bottom:0">
     <div class="reveal">
       <div class="eyebrow">Free Demo — No Card, No Risk</div>
@@ -1097,6 +1247,48 @@ document.getElementById('copyEmail').addEventListener('click',function(){
   }else fallback();
 });
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// creative layer: marquee 2, ghost numbers, cursor, magnetic, tilt
+(function(){
+  var t2=document.getElementById('marqueeTrack2'); if(t2) t2.innerHTML+=t2.innerHTML;
+  document.querySelectorAll('.project').forEach(function(card,i){
+    var g=document.createElement('span'); g.className='ghost-no'; g.setAttribute('aria-hidden','true');
+    g.textContent=String(i+1).padStart(2,'0'); card.appendChild(g);
+  });
+  var fine=window.matchMedia('(pointer:fine)').matches;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fine||reduced) return;
+  var dot=document.createElement('div'); dot.className='cursor-dot';
+  var ring=document.createElement('div'); ring.className='cursor-ring';
+  document.body.appendChild(dot); document.body.appendChild(ring);
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;
+    dot.style.opacity=1;ring.style.opacity=1;
+    dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,.service,.faq-q').forEach(function(el){
+    el.addEventListener('pointerenter',function(){ring.classList.add('big');});
+    el.addEventListener('pointerleave',function(){ring.classList.remove('big');});
+  });
+  document.querySelectorAll('.btn,.nav-cta,.like-this').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform='';});
+  });
+  document.querySelectorAll('.project .mock').forEach(function(mock){
+    var card=mock.closest('.project');
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+      mock.style.transform='perspective(900px) rotateY('+(dx*7)+'deg) rotateX('+(-dy*7)+'deg) translateY(-6px)';
+    });
+    card.addEventListener('pointerleave',function(){mock.style.transform='';});
+  });
+})();
+
 </script>
 </body>
 </html>
