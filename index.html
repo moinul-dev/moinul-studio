@@ -39,8 +39,16 @@
       "name": "Moinul Islam",
       "url": "https://moinulstudio.xyz/",
       "email": "hello@moinulstudio.xyz",
+      "jobTitle": "Founder, Moinul Studio",
+      "image": "https://moinulstudio.xyz/moinul-photo.webp",
       "sameAs": [
-        "https://github.com/moinul-dev"
+        "https://github.com/moinul-dev",
+        "https://www.facebook.com/moinulstudio",
+        "https://www.instagram.com/moinul.studio/",
+        "https://www.linkedin.com/in/moinulstudio/",
+        "https://www.youtube.com/@moinulstudiobd",
+        "https://www.tiktok.com/@moinul.studio",
+        "https://www.agensi.io/creators/moinul"
       ]
     },
     {
@@ -318,12 +326,15 @@ html[data-theme="dark"] .theme-btn{background:var(--amber);color:var(--on-amber)
 .center-cta .btn{padding:15px 34px;font-size:1rem}
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.about-visual{background:var(--amber);border:2px solid var(--line);border-radius:8px;
-  box-shadow:8px 8px 0 var(--shadow);transform:rotate(-1.4deg);aspect-ratio:1/1;
-  display:flex;align-items:center;justify-content:center}
-.about-visual .mono{font-size:clamp(7rem,16vw,13rem);font-weight:900;letter-spacing:-.05em;
-  color:var(--on-amber);line-height:1}
-.about-visual .mono em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ember-bg)}
+.about-visual{position:relative;width:min(420px,82vw);margin:0 auto;background:var(--amber);
+  border:3px solid var(--line);border-radius:50%;aspect-ratio:1/1;
+  box-shadow:8px 8px 0 var(--shadow),0 0 0 10px var(--amber),0 0 0 12px var(--line)}
+.about-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block;border-radius:50%}
+.about-visual .photo-tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(-2deg);
+  white-space:nowrap;background:var(--amber);color:var(--on-amber);
+  border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--mono);
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:3px 3px 0 var(--line)}
 .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:.74rem;
   font-weight:700;color:var(--ember);margin-bottom:12px}
 .about h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:uppercase;letter-spacing:-.04em;
@@ -682,7 +693,7 @@ html.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <section id="about" class="about"><div class="wrap about-grid">
-  <div class="about-visual reveal" aria-hidden="true"><div class="mono">M<em>.</em></div></div>
+  <div class="about-visual reveal"><img src="/moinul-photo.webp" alt="Moinul Islam, founder of Moinul Studio" width="900" height="900" loading="lazy"><span class="photo-tag">Moinul Islam — Founder</span></div>
   <div class="reveal v1">
     <h2>About Us</h2>
     <div class="kicker">MOINUL STUDIO</div>
