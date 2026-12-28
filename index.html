@@ -102,23 +102,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050608'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23c8f169' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var s=localStorage.getItem('ms-theme');var d=s?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=d;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{--bg:#050505;--panel:#0a0a0a;--panel2:#101010;--line:#1e1e1e;--text:#f5f5f5;--mut:#a3a3a3;--lime:#c8f169;--lime-d:#0c1403}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 ::selection{background:var(--lime);color:#000}
-/* floating pill nav */
-nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:34px;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px}
+/* top bar */
+nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:34px;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:3px;padding:8px 8px 8px 20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
 .logo-mark{width:30px;height:30px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:#000;font-weight:900;font-size:17px}
 .nav-links{display:flex;gap:22px;font-size:15px;color:#e5e5e5}
 .nav-links a:hover{color:var(--lime)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:500;border:1px solid transparent;transition:.25s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:3px;padding:14px 28px;font-size:15px;font-weight:500;border:1px solid transparent;transition:.25s;white-space:nowrap}
 .btn-lime{background:var(--lime);color:#0a0f02}
 .btn-lime:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,241,105,.28)}
 .btn-dark{background:#171717;color:#fff;border-color:#262626}
@@ -128,7 +129,7 @@ nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:50;displ
 /* hero */
 .hero{padding:176px 0 110px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;background:#0a0a0a}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:3px;padding:8px 18px;font-size:14px;background:#0a0a0a}
 .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
 h1{font-size:clamp(44px,5.2vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.06;margin:34px 0 26px}
@@ -142,75 +143,75 @@ h1 .lime{color:var(--lime)}
 .avatars .plus{background:#f5f5f5;color:#000}
 .stars{color:#facc15;letter-spacing:2px;font-size:14px}
 .proof p{font-size:15px;margin-top:3px}
-.hero-visual{position:relative;aspect-ratio:1/1.02;border-radius:28px;border:1px solid #232323;overflow:hidden;background:repeating-linear-gradient(45deg,#141414 0 2px,#0d0d0d 2px 14px)}
+.hero-visual{position:relative;aspect-ratio:1/1.02;border-radius:3px;border:1px solid #232323;overflow:hidden;background:#141414}
 .hero-visual:before,.hero-visual:after{content:"";position:absolute;width:55%;height:55%;border-radius:50%;filter:blur(70px);background:rgba(200,241,105,.34)}
 .hero-visual:before{top:-18%;left:-14%}
 .hero-visual:after{bottom:-20%;right:-14%;background:rgba(200,241,105,.22)}
-.mock{position:absolute;left:9%;right:9%;top:12%;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:18px;padding:20px;z-index:2}
+.mock{position:absolute;left:9%;right:9%;top:12%;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:3px;padding:20px;z-index:2}
 .mock-bar{display:flex;gap:7px;margin-bottom:16px}.mock-bar i{width:10px;height:10px;border-radius:50%;background:#333}.mock-bar i:first-child{background:var(--lime)}
 .mock h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .mock h3 em{color:var(--lime);font-style:normal}
 .mock p{color:var(--mut);font-size:13px;margin:10px 0 16px;line-height:1.5}
-.mock-btn{display:inline-block;background:var(--lime);color:#000;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600}
-.chip{position:absolute;z-index:3;background:rgba(10,10,10,.94);border:1px solid #2a2a2a;border-radius:14px;padding:12px 16px;font-size:13px}
+.mock-btn{display:inline-block;background:var(--lime);color:#000;border-radius:3px;padding:8px 18px;font-size:13px;font-weight:600}
+.chip{position:absolute;z-index:3;background:rgba(10,10,10,.94);border:1px solid #2a2a2a;border-radius:3px;padding:12px 16px;font-size:13px}
 .chip b{color:var(--lime);display:block;font-size:17px}
 .chip1{left:7%;bottom:13%}.chip2{right:7%;bottom:26%}
 /* sections */
 section{padding:104px 0 20px}
 .sec-head{text-align:center;max-width:760px;margin:0 auto 64px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-size:14px;background:#0a0a0a}
+.sec-tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:8px 20px;font-size:14px;background:#0a0a0a}
 h2{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:26px 0 18px}
 .sec-head p{color:var(--mut);font-size:17px;line-height:1.55}
 /* services stacked cards */
-.svc{position:sticky;top:104px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:28px;min-height:430px}
+.svc{position:sticky;top:104px;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:28px;min-height:430px}
 .svc h3{font-size:30px;font-weight:500;letter-spacing:-.02em;margin-bottom:20px}
 .svc p{color:var(--mut);font-size:16px;line-height:1.65;max-width:420px;margin-bottom:34px}
 .svc-num{color:var(--lime);font-size:14px;font-weight:600;letter-spacing:.14em;display:block;margin-bottom:18px}
-.svc-visual{height:100%;min-height:320px;border-radius:16px;border:1px solid #222;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#161616 0 2px,#0e0e0e 2px 14px);display:flex;align-items:center;justify-content:center}
+.svc-visual{height:100%;min-height:320px;border-radius:3px;border:1px solid #222;position:relative;overflow:hidden;background:#161616;display:flex;align-items:center;justify-content:center}
 .svc-visual:before{content:"";position:absolute;width:60%;height:60%;border-radius:50%;filter:blur(70px);background:rgba(200,241,105,.26)}
 .svc-visual .big{position:relative;font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-.03em;text-align:center;line-height:1.12;padding:20px}
 .svc-visual .big em{color:var(--lime);font-style:normal}
 /* work */
 .filters{display:flex;gap:10px;justify-content:center;margin:-24px 0 48px;flex-wrap:wrap}
-.filter{border:1px solid #2a2a2a;background:transparent;color:var(--mut);border-radius:999px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.filter{border:1px solid #2a2a2a;background:transparent;color:var(--mut);border-radius:3px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
 .filter:hover{color:#fff}
 .filter.on{color:#fff;border-color:var(--lime)}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.work{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
 .work:hover{transform:translateY(-6px);border-color:#333}
 .work-visual{position:relative;aspect-ratio:4/3;background:#0d0d0d;padding:16px;display:flex;flex-direction:column;overflow:hidden}
 .work-visual img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
 .work:hover .work-visual img.shot{transform:scale(1.04)}
-.work-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 38%)}
+.work-visual:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .gh{display:inline-flex;align-items:center;gap:7px}
 .gh svg{width:19px;height:19px;fill:currentColor}
 .work-visual:before{content:"";position:absolute;width:65%;height:65%;top:-25%;right:-20%;border-radius:50%;filter:blur(60px);background:rgba(200,241,105,.22)}
 .work-top{position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.8);display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;color:#d4d4d4}
 .live{color:var(--lime);font-weight:700}
-.work-lines{position:relative;margin-top:auto;background:rgba(5,5,5,.82);border:1px solid #262626;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.9;color:#e5e5e5}
+.work-lines{position:relative;margin-top:auto;background:rgba(5,5,5,.82);border:1px solid #262626;border-radius:3px;padding:16px;font-size:13.5px;line-height:1.9;color:#e5e5e5}
 .work-lines b{color:var(--lime)}
 .work-body{padding:26px;display:flex;flex-direction:column;flex:1}
 .work-body h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .work-body p{color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tags span{border:1px solid #262626;border-radius:999px;padding:5px 12px;font-size:12px;color:#d4d4d4}
+.tags span{border:1px solid #262626;border-radius:3px;padding:5px 12px;font-size:12px;color:#d4d4d4}
 .work-links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:500}
 .work-links a{color:var(--lime)}
 .work-links a:hover{text-decoration:underline}
 .work-links .want{color:#fff;margin-left:auto}
 /* why bento */
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.bento-big{position:relative;border-radius:22px;border:1px solid var(--line);overflow:hidden;min-height:520px;background:repeating-linear-gradient(45deg,#151515 0 2px,#0d0d0d 2px 14px)}
+.bento-big{position:relative;border-radius:3px;border:1px solid var(--line);overflow:hidden;min-height:520px;background:#151515}
 .bento-big:before{content:"";position:absolute;width:70%;height:55%;top:-20%;left:-15%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.3)}
-.bento-big .inner{position:absolute;left:0;right:0;bottom:0;padding:36px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+.bento-big .inner{position:absolute;left:0;right:0;bottom:0;padding:36px;background:rgba(0,0,0,.92)}
 .bento-big h3,.bento-card h3{font-size:28px;font-weight:500;letter-spacing:-.02em;margin-bottom:12px}
 .bento-big p,.bento-card p{color:var(--mut);line-height:1.6;font-size:15.5px;max-width:420px}
 .bento-col{display:grid;gap:22px}
-.bento-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px}
-.icon-sq{width:54px;height:54px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:24px;color:#000;margin-bottom:22px}
+.bento-card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:34px}
+.icon-sq{width:54px;height:54px;border-radius:3px;background:var(--lime);display:grid;place-items:center;font-size:24px;color:#000;margin-bottom:22px}
 /* process */
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:250px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:28px;min-height:250px}
 .step-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;color:var(--mut)}
 .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a3a3a}.dots i.on{background:var(--lime)}
 .step h3{font-size:20px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
@@ -218,7 +219,7 @@ h2{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-hei
 .center-cta{text-align:center;margin-top:44px}
 /* about */
 .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
-.about-visual{aspect-ratio:1/1.05;border-radius:24px;border:1px solid #222;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#151515 0 2px,#0d0d0d 2px 14px);display:grid;place-items:center}
+.about-visual{aspect-ratio:1/1.05;border-radius:3px;border:1px solid #222;position:relative;overflow:hidden;background:#151515;display:grid;place-items:center}
 .about-visual:before{content:"";position:absolute;width:70%;height:60%;top:-20%;right:-20%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.32)}
 .about-visual .mono{position:relative;font-size:120px;font-weight:800;letter-spacing:-.05em;color:#fff}
 .about-visual .mono em{color:var(--lime);font-style:normal}
@@ -236,40 +237,40 @@ h2{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-hei
 .stat span{color:var(--mut);font-size:16px}
 /* proof cards */
 .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.proof-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
+.proof-card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:30px}
 .proof-card .who{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:600;font-size:16px}
 .proof-card .who span{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800}
 .proof-card p{color:#d6d6d6;line-height:1.65;font-size:15.5px}
 /* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.price{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;position:relative}
+.price-grid{display:grid;grid-template-columns:1.05fr 1.3fr 1.05fr;gap:18px;align-items:stretch}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:36px 32px;display:flex;flex-direction:column;position:relative}
 .price.pop{border-color:var(--lime)}
 .price .plan{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.spots{border:1px solid #2a2a2a;border-radius:999px;padding:6px 14px;font-size:12.5px;display:inline-flex;gap:7px;align-items:center}
+.spots{border:1px solid #2a2a2a;border-radius:3px;padding:6px 14px;font-size:12.5px;display:inline-flex;gap:7px;align-items:center}
 .price .amount{font-size:56px;font-weight:600;letter-spacing:-.04em;margin:26px 0 6px}
 .price .amount small{font-size:17px;color:var(--mut);font-weight:400;letter-spacing:0}
 .price .for{color:var(--mut);margin-bottom:28px;font-size:15px}
 .price ul{list-style:none;margin:26px 0 34px;display:grid;gap:15px;color:#e5e5e5;font-size:15px;flex:1}
-.price li:before{content:"✦";color:var(--lime);margin-right:12px}
+.price li:before{content:"+";color:var(--lime);margin-right:12px}
 .price .btn{width:100%}
 .price .alt{text-align:center;margin-top:16px;font-size:14px;color:var(--mut)}
 .price .alt a{color:var(--lime)}
 /* contact */
-.contact-panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact-panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .contact-panel h2{margin:24px 0 16px}
 .contact-panel .sub{font-size:16px}
 .contact-meta{margin-top:70px;display:grid;gap:26px;font-size:15px}
 .contact-meta b{display:block;font-size:16px;margin-bottom:8px}
 .contact-meta a{color:var(--mut)}
 .contact-meta a:hover{color:var(--lime)}
-.contact-visual{border-radius:20px;background:#050505;border:1px solid #1c1c1c;position:relative;overflow:hidden;min-height:420px;background-image:repeating-linear-gradient(45deg,#131313 0 2px,#0b0b0b 2px 14px)}
+.contact-visual{border-radius:3px;background:#050505;border:1px solid #1c1c1c;position:relative;overflow:hidden;min-height:420px;background-image:#131313}
 .contact-visual:before{content:"";position:absolute;width:65%;height:60%;bottom:-25%;right:-15%;border-radius:50%;filter:blur(80px);background:rgba(200,241,105,.3)}
-.contact-visual .inner{position:absolute;inset:auto 28px 28px 28px;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:16px;padding:22px}
+.contact-visual .inner{position:absolute;inset:auto 28px 28px 28px;background:rgba(8,8,8,.92);border:1px solid #2a2a2a;border-radius:3px;padding:22px}
 .contact-visual .inner b{font-size:20px;display:block;margin-bottom:8px}
 .contact-visual .inner p{color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:18px}
 /* faq */
 .faq-list{max-width:820px;margin:0 auto;display:grid;gap:14px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 28px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px 28px}
 summary{cursor:pointer;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"⌄";color:var(--lime);font-size:20px;line-height:1}
@@ -289,7 +290,7 @@ footer .socials{justify-content:center;margin:0 0 70px}
  nav{left:14px;right:14px;transform:none;justify-content:space-between;padding:8px 14px;gap:10px}
  .nav-links,.btn-nav{display:none}
  .burger{display:block}
- nav.open{flex-wrap:wrap;border-radius:24px}
+ nav.open{flex-wrap:wrap;border-radius:3px}
  nav.open .nav-links{display:flex;flex-direction:column;width:100%;padding:14px 6px;gap:16px}
  .hero{padding:140px 0 70px}
  .hero-grid,.svc,.bento,.about-grid,.contact-panel{grid-template-columns:1fr}
@@ -316,6 +317,132 @@ img{max-width:100%}
  .work-links a{display:inline-flex;align-items:center;min-height:38px;padding:6px 0}
  .work-links .want{margin-left:0}
 }
+
+/* ===== REDESIGN 2026-12-28 · Swiss poster, black/lime evolved (HumanForge: Swiss Poster) ===== */
+:root{--paper:#f4f1e8;--ink-l:#111310;--lime-ink:#3f6212}
+body{transition:background .25s,color .25s}
+nav{top:0;left:0;right:0;transform:none;border-radius:0;border:0;border-bottom:3px solid var(--lime);background:rgba(5,5,5,.94);backdrop-filter:none;padding:13px 28px;justify-content:space-between;gap:26px}
+.logo{text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.logo-mark{border-radius:2px}
+.nav-links{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+.btn{border-radius:2px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;padding:16px 26px}
+.btn-lime:hover{transform:none;box-shadow:6px 6px 0 #2a2a2a}
+.btn-nav{padding:12px 20px}
+.theme-btn{background:transparent;border:1px solid #333;color:#fff;width:42px;height:42px;border-radius:2px;cursor:pointer;font-size:18px;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--lime);color:var(--lime)}
+.burger-bars{display:grid;gap:5px}.burger-bars i{display:block;width:24px;height:3px;background:#fff}
+.hero{padding:158px 0 96px;border-bottom:1px solid var(--line)}
+.avail{border-radius:2px;background:var(--lime);color:#0a0f02;border:0;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:9px 14px}
+.avail .dot{background:#0a0f02;box-shadow:none;animation:none}
+h1{font-size:clamp(52px,6.4vw,92px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;margin:30px 0 28px}
+h1 .lime{background:var(--lime);color:#0a0f02;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{font-size:18.5px;max-width:540px}
+.stars{font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:12.5px;letter-spacing:.14em}
+.avatars span{border-radius:2px;margin-left:-6px}
+.hero-visual{border-radius:2px;border:2px solid #262626;background:#0b0b0b;box-shadow:14px 14px 0 rgba(200,241,105,.16)}
+.hero-visual:before,.hero-visual:after,.svc-visual:before,.work-visual:before,.bento-big:before,.about-visual:before,.contact-visual:before{display:none}
+.mock{border-radius:2px;border-color:#333}
+.mock h3{font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.mock-btn{border-radius:2px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.chip{border-radius:2px;border-left:4px solid var(--lime)}
+.chip b{font-family:"JetBrains Mono",monospace}
+section{padding:88px 0 24px}
+.sec-head{text-align:left;max-width:none;margin:0 0 52px;border-top:3px solid #262626;padding-top:26px;display:grid;grid-template-columns:180px 1fr;gap:8px 40px;align-items:start}
+.sec-tag{border-radius:2px;border:1px solid var(--lime);color:var(--lime);background:transparent;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:8px 12px;justify-self:start;margin-top:14px}
+.sec-head h2{margin:0}
+.sec-head p{grid-column:2;max-width:640px;margin-top:10px}
+h2{font-size:clamp(36px,4.6vw,60px);font-weight:850;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02}
+.svc{border-radius:2px;top:92px;border-top:6px solid var(--lime)}
+.svc h3{font-weight:800;text-transform:uppercase}
+.svc-num{font-family:"JetBrains Mono",monospace}
+.svc-visual{border-radius:2px;background:#0b0b0b}
+.svc-visual .big{font-weight:850;text-transform:uppercase}
+.filters{justify-content:flex-start;margin:-16px 0 40px}
+.filter{border-radius:2px;font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;padding:11px 18px}
+.filter.on{background:var(--lime);color:#0a0f02;border-color:var(--lime);font-weight:700}
+.work{grid-column:span 2;border-radius:2px}
+.work:nth-child(5n+1),.work:nth-child(5n+2){grid-column:span 3}
+.work:hover{transform:none;border-color:var(--lime);box-shadow:8px 8px 0 rgba(200,241,105,.14)}
+.work-visual{padding:14px}
+.work-top{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em}
+.work-lines{border-radius:2px;background:rgba(5,5,5,.9)}
+.work-body h3{font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.tags span{border-radius:2px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.work-links{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.bento-big,.bento-card,.step,.proof-card,.price,.contact-panel,details{border-radius:2px}
+.bento-big{background:#0b0b0b}
+.bento-big .inner{background:rgba(5,5,5,.9);border-top:3px solid var(--lime)}
+.icon-sq{border-radius:2px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;width:auto;padding:0 14px;height:48px}
+.step{border-top:5px solid #2c2c2c}.step:hover{border-top-color:var(--lime)}
+.dots i{border-radius:0}
+.about-visual{border-radius:2px;background:#0b0b0b;box-shadow:14px 14px 0 rgba(200,241,105,.16)}
+.kicker{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.socials a{border-radius:2px}
+.stat{border-top:3px solid #2c2c2c;padding-top:20px;text-align:left}
+.stat b{font-weight:900}
+.stats{text-align:left}.stats h2{margin-bottom:52px}
+.proof-card .who span{border-radius:2px}
+.price.pop{background:var(--lime);color:#0a0f02;border-color:var(--lime)}
+.price.pop .for,.price.pop .amount small,.price.pop .alt{color:#2c3a12}
+.price.pop ul{color:#141c05}.price.pop li:before{color:#0a0f02}
+.price.pop .btn{background:#0a0f02;color:var(--lime)}
+.price.pop .alt a{color:#0a0f02;text-decoration:underline}
+.price .amount{font-weight:850}
+.price .plan{font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:13px;letter-spacing:.1em}
+.spots{border-radius:2px}
+.contact-visual{border-radius:2px;background:#0b0b0b}
+.contact-visual .inner{border-radius:2px;border-left:5px solid var(--lime)}
+summary{font-weight:700}
+footer{text-align:left}
+footer .logo{justify-content:flex-start}
+footer .tag{margin-left:0}
+.foot-links{justify-content:flex-start;font-family:"JetBrains Mono",monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em}
+footer .socials{justify-content:flex-start}
+/* --- light mode: Swiss paper poster (designed, not inverted) --- */
+html[data-theme="light"]{--bg:var(--paper);--panel:#fffdf6;--panel2:#efe9da;--line:#d8d2c0;--text:var(--ink-l);--mut:#4c5148}
+html[data-theme="light"] body{background:var(--paper)}
+html[data-theme="light"] nav{background:rgba(244,241,232,.96);border-bottom-color:#111310}
+html[data-theme="light"] .nav-links{color:#22261f}
+html[data-theme="light"] .theme-btn{border-color:#b9b29c;color:#111310}
+html[data-theme="light"] .burger-bars i{background:#111310}
+html[data-theme="light"] .btn-dark{background:#111310;color:var(--paper);border-color:#111310}
+html[data-theme="light"] .btn-dark:hover{color:var(--lime);border-color:#111310}
+html[data-theme="light"] .btn-lime:hover{box-shadow:6px 6px 0 #111310}
+html[data-theme="light"] .stars{color:var(--lime-ink)}
+html[data-theme="light"] .hero-visual,html[data-theme="light"] .svc-visual,html[data-theme="light"] .about-visual,html[data-theme="light"] .bento-big,html[data-theme="light"] .contact-visual{background:#111310;border-color:#111310;box-shadow:14px 14px 0 rgba(17,19,16,.18)}
+html[data-theme="light"] .mock{background:#fffdf6;color:#111310}
+html[data-theme="light"] .mock p{color:#4c5148}
+html[data-theme="light"] .chip{background:#fffdf6;color:#111310;border-color:#d8d2c0}
+html[data-theme="light"] .chip b{color:var(--lime-ink)}
+html[data-theme="light"] .sec-head{border-top-color:#111310}
+html[data-theme="light"] .sec-tag{border-color:#111310;color:#111310;background:var(--lime)}
+html[data-theme="light"] .filter{border-color:#b9b29c;color:#4c5148}
+html[data-theme="light"] .filter:hover{color:#111310}
+html[data-theme="light"] .filter.on{background:#111310;color:var(--lime);border-color:#111310}
+html[data-theme="light"] .work:hover{border-color:#111310;box-shadow:8px 8px 0 rgba(17,19,16,.16)}
+html[data-theme="light"] .tags span{border-color:#d8d2c0;color:#33382f}
+html[data-theme="light"] .work-links a{color:var(--lime-ink)}
+html[data-theme="light"] .work-links .want{color:#111310}
+html[data-theme="light"] .live{color:var(--lime)}
+html[data-theme="light"] .svc-num,html[data-theme="light"] .kicker{color:var(--lime-ink)}
+html[data-theme="light"] .about p,html[data-theme="light"] .proof-card p{color:#2c312a}
+html[data-theme="light"] .stat{border-top-color:#111310}
+html[data-theme="light"] .price ul{color:#2c312a}
+html[data-theme="light"] .price li:before{color:var(--lime-ink)}
+html[data-theme="light"] .price .alt a,html[data-theme="light"] .contact-meta a:hover,html[data-theme="light"] .foot-links a:hover{color:var(--lime-ink)}
+html[data-theme="light"] .spots{border-color:#d8d2c0}
+html[data-theme="light"] footer{border-top-color:#111310}
+html[data-theme="light"] .foot-bar{color:#33382f}
+@media(max-width:900px){
+ nav{left:0;right:0;padding:12px 16px}
+ nav.open{border-radius:0}
+ .hero{padding:124px 0 64px}
+ .work,.work:nth-child(5n+1),.work:nth-child(5n+2){grid-column:span 6}
+ .sec-head{grid-template-columns:1fr}
+ .sec-head p{grid-column:1}
+ .svc{top:78px}
+}
+@media(max-width:520px){h1{font-size:44px}.hero-btns .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -323,21 +450,22 @@ img{max-width:100%}
   <a class="logo" href="/"><span class="logo-mark">M</span>Moinul Studio</a>
   <div class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></div>
   <a class="btn btn-lime btn-nav" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode">◐</button>
+  <button class="burger" id="burger" aria-label="Menu"><span class="burger-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </nav>
 
 <header class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="badge"><span class="dot"></span>Available for new projects — demo first</span>
+    <span class="avail"><span class="dot"></span>Available for new projects — demo first</span>
     <h1>Websites That<br>Grow <span class="lime">Brands.</span></h1>
     <p class="sub">Clean, mobile-first landing pages, creator portfolios and lightweight web tools — built for speed, trust &amp; sales, deployed fast on global cloud networks, with zero bloat.</p>
     <div class="hero-btns">
-      <a class="btn btn-lime" href="#work">View Work</a>
-      <a class="btn btn-dark" href="#pricing">See Pricing</a>
+      <a class="btn btn-lime v1" href="#work">View Work</a>
+      <a class="btn btn-dark v1" href="#pricing">See Pricing</a>
     </div>
     <div class="proof">
-      <div class="avatars"><span>M</span><span>11</span><span class="plus">✓</span></div>
-      <div><div class="stars">★★★★★</div><p>11 live products shipped &amp; running</p></div>
+      <div class="avatars"><span>M</span><span>11</span><span class="plus">+</span></div>
+      <div><div class="stars">5.0 / 5 — RATED</div><p>11 live products shipped &amp; running</p></div>
     </div>
   </div>
   <div class="hero-visual" aria-hidden="true">
@@ -350,30 +478,30 @@ img{max-width:100%}
   </div>
 </div></header>
 
-<section id="services"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Services</span>
+<section id="services"><div class="wrap v1">
+  <div class="sec-head reveal v1"><span class="sec-tag v1">Services</span>
     <h2>Our best Services</h2>
     <p>Everything you need to launch, sell and grow online — hand-crafted, dependency-light code on Cloudflare's global edge.</p></div>
   <div class="svc reveal"><div><span class="svc-num">/01</span><h3>Landing Pages &amp; Portfolios</h3>
     <p>One clear action on every screen. Designed for the phone in their hand, written to convert visitors into customers, subscribers and bookings.</p>
-    <a class="btn btn-dark" href="#pricing">Book a Page</a></div>
+    <a class="btn btn-dark v2" href="#pricing">Book a Page</a></div>
     <div class="svc-visual"><div class="big">One page.<br><em>One clear action.</em></div></div></div>
   <div class="svc reveal"><div><span class="svc-num">/02</span><h3>Link-in-Bio Pages</h3>
     <p>Replace Linktree with your own brand — your colors, your domain, your rules. Every link, video and offer in one fast page your audience actually opens.</p>
-    <a class="btn btn-dark" href="#pricing">Book a Page</a></div>
+    <a class="btn btn-dark v3" href="#pricing">Book a Page</a></div>
     <div class="svc-visual"><div class="big">Your brand,<br><em>not Linktree's.</em></div></div></div>
   <div class="svc reveal"><div><span class="svc-num">/03</span><h3>Web Tools, Apps &amp; Extensions</h3>
     <p>Calculators, dashboards, AI tools, Android apps and Chrome extensions your audience uses every day — real working products, not mockups.</p>
-    <a class="btn btn-dark" href="#work">See Products</a></div>
+    <a class="btn btn-dark v4" href="#work">See Products</a></div>
     <div class="svc-visual"><div class="big">Tools people<br><em>open daily.</em></div></div></div>
   <div class="svc reveal"><div><span class="svc-num">/04</span><h3>Edge Deployment</h3>
     <p>Cloudflare Pages &amp; Workers, free SSL, your domain — you own everything, no lock-in, no monthly rent to me.</p>
-    <a class="btn btn-dark" href="#process">How It Works</a></div>
+    <a class="btn btn-dark v5" href="#process">How It Works</a></div>
     <div class="svc-visual"><div class="big">Live worldwide.<br><em>Yours forever.</em></div></div></div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Projects</span>
+<section id="work"><div class="wrap v2">
+  <div class="sec-head reveal v2"><span class="sec-tag v2">Projects</span>
     <h2>Selected Live Work</h2>
     <p>Real products, designed, built and deployed end-to-end. See one you like? Tap “I want one like this” and I'll build your version as a free demo.</p></div>
   <div class="filters">
@@ -383,128 +511,128 @@ img{max-width:100%}
     <button class="filter" data-f="ai">AI Tools</button>
   </div>
   <div class="work-grid">
-      <article class="work reveal" data-cat="web">
-        <div class="work-visual"><img class="shot" src="work-shots/stranmeet.webp" alt="StranMeet live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>01 / REAL-TIME CHAT</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>StranMeet</h3><p>Anonymous worldwide real-time stranger chat — instant pairing, text &amp; video, no sign-up. Powered by edge cloud technology.</p>
-        <div class="tags"><span>HTML / CSS / JS</span><span>Cloudflare Workers</span><span>WebSockets</span></div><div class="work-links"><a href="https://stranmeet.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/stranmeet" target="_blank" rel="noopener" aria-label="StranMeet GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20StranMeet%20on%20your%20portfolio.%20I%20want%20a%20real-time%20chat%20/%20community%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v1" data-cat="web">
+        <div class="work-visual v1"><img class="shot v1" src="work-shots/stranmeet.webp" alt="StranMeet live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v1"><span>01 / REAL-TIME CHAT</span><span class="live v1">● LIVE</span></div></div>
+        <div class="work-body v1"><h3>StranMeet</h3><p>Anonymous worldwide real-time stranger chat — instant pairing, text &amp; video, no sign-up. Powered by edge cloud technology.</p>
+        <div class="tags v1"><span>HTML / CSS / JS</span><span>Cloudflare Workers</span><span>WebSockets</span></div><div class="work-links v1"><a href="https://stranmeet.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/stranmeet" target="_blank" rel="noopener" aria-label="StranMeet GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v1" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20StranMeet%20on%20your%20portfolio.%20I%20want%20a%20real-time%20chat%20/%20community%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="web">
-        <div class="work-visual"><img class="shot" src="work-shots/paybridge.webp" alt="PayBridge Global live website" loading="lazy" width="800" height="600"><div class="work-top"><span>02 / FINTECH DASHBOARD</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>PayBridge Global</h3><p>Free multi-currency wallet tracker, fee estimator &amp; invoicing for freelancers — USD, EUR, GBP &amp; BDT.</p>
-        <div class="tags"><span>Cloudflare Pages</span><span>Fee Estimator</span><span>Invoicing</span></div><div class="work-links"><a href="https://paybridge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/paybridge-global" target="_blank" rel="noopener" aria-label="PayBridge Global GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20PayBridge%20Global%20on%20your%20portfolio.%20I%20want%20a%20dashboard%20/%20calculator%20tool%20website%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v2" data-cat="web">
+        <div class="work-visual v2"><img class="shot v2" src="work-shots/paybridge.webp" alt="PayBridge Global live website" loading="lazy" width="800" height="600"><div class="work-top v2"><span>02 / FINTECH DASHBOARD</span><span class="live v2">● LIVE</span></div></div>
+        <div class="work-body v2"><h3>PayBridge Global</h3><p>Free multi-currency wallet tracker, fee estimator &amp; invoicing for freelancers — USD, EUR, GBP &amp; BDT.</p>
+        <div class="tags v2"><span>Cloudflare Pages</span><span>Fee Estimator</span><span>Invoicing</span></div><div class="work-links v2"><a href="https://paybridge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/paybridge-global" target="_blank" rel="noopener" aria-label="PayBridge Global GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v2" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20PayBridge%20Global%20on%20your%20portfolio.%20I%20want%20a%20dashboard%20/%20calculator%20tool%20website%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="web">
-        <div class="work-visual"><img class="shot" src="work-shots/save2offline.webp" alt="Save2Offline live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>03 / WEB TOOL</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>Save2Offline</h3><p>Fetch, trim &amp; organize Shorts, Reels and TikTok videos into an offline vault — web app &amp; Telegram Mini App.</p>
-        <div class="tags"><span>Web App</span><span>Telegram Mini App</span><span>Cloud API</span></div><div class="work-links"><a href="https://save2offline.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/save2offline-web" target="_blank" rel="noopener" aria-label="Save2Offline GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Save2Offline%20on%20your%20portfolio.%20I%20want%20a%20fast%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v3" data-cat="web">
+        <div class="work-visual v3"><img class="shot v3" src="work-shots/save2offline.webp" alt="Save2Offline live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v3"><span>03 / WEB TOOL</span><span class="live v3">● LIVE</span></div></div>
+        <div class="work-body v3"><h3>Save2Offline</h3><p>Fetch, trim &amp; organize Shorts, Reels and TikTok videos into an offline vault — web app &amp; Telegram Mini App.</p>
+        <div class="tags v3"><span>Web App</span><span>Telegram Mini App</span><span>Cloud API</span></div><div class="work-links v3"><a href="https://save2offline.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/save2offline-web" target="_blank" rel="noopener" aria-label="Save2Offline GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v3" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Save2Offline%20on%20your%20portfolio.%20I%20want%20a%20fast%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/reforgeui.webp" alt="ReforgeUI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>04 / AI TOOL</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>ReforgeUI</h3><p>AI tool that turns any public website URL into brand-new, clean, responsive HTML &amp; CSS — written from scratch, ready to download.</p>
-        <div class="tags"><span>AI / Gemini</span><span>Cloudflare Workers</span><span>Code Generator</span></div><div class="work-links"><a href="https://reforgeui.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reforgeui" target="_blank" rel="noopener" aria-label="ReforgeUI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReforgeUI%20on%20your%20portfolio.%20I%20want%20an%20AI%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v4" data-cat="ai">
+        <div class="work-visual v4"><img class="shot v4" src="work-shots/reforgeui.webp" alt="ReforgeUI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v4"><span>04 / AI TOOL</span><span class="live v4">● LIVE</span></div></div>
+        <div class="work-body v4"><h3>ReforgeUI</h3><p>AI tool that turns any public website URL into brand-new, clean, responsive HTML &amp; CSS — written from scratch, ready to download.</p>
+        <div class="tags v4"><span>AI / Gemini</span><span>Cloudflare Workers</span><span>Code Generator</span></div><div class="work-links v4"><a href="https://reforgeui.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reforgeui" target="_blank" rel="noopener" aria-label="ReforgeUI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v4" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReforgeUI%20on%20your%20portfolio.%20I%20want%20an%20AI%20web%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/cubesolve.webp" alt="CubeSolve live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>05 / CUBE SOLVER APP</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>CubeSolve</h3><p>Puzzle solver website + Android app — 15 puzzles: real solvers for 3×3, 2×2, Pyraminx, Skewb and Ivy with paint/scan input and step-by-step moves, virtual play up to 9×9, pro timer with records, patterns and lessons. Works offline, no sign-up.</p>
-        <div class="tags"><span>PWA + Android</span><span>5 Solvers</span><span>15 Puzzles</span></div><div class="work-links"><a href="https://cubesolve.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk" target="_blank" rel="noopener">⬇ Download APK</a><a class="gh" href="https://github.com/moinul-dev/cubesolve" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20CubeSolve%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20%2F%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v5" data-cat="apps">
+        <div class="work-visual v5"><img class="shot v5" src="work-shots/cubesolve.webp" alt="CubeSolve live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v5"><span>05 / CUBE SOLVER APP</span><span class="live v5">● LIVE</span></div></div>
+        <div class="work-body v5"><h3>CubeSolve</h3><p>Puzzle solver website + Android app — 15 puzzles: real solvers for 3×3, 2×2, Pyraminx, Skewb and Ivy with paint/scan input and step-by-step moves, virtual play up to 9×9, pro timer with records, patterns and lessons. Works offline, no sign-up.</p>
+        <div class="tags v5"><span>PWA + Android</span><span>5 Solvers</span><span>15 Puzzles</span></div><div class="work-links v5"><a href="https://cubesolve.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk" target="_blank" rel="noopener">⬇ Download APK</a><a class="gh" href="https://github.com/moinul-dev/cubesolve" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v5" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20CubeSolve%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20%2F%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/dualview.webp" alt="DualView extension multi-device preview screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>06 / CHROME EXTENSION</span><span class="live">● CHROME + BRAVE</span></div></div>
-        <div class="work-body"><h3>DualView</h3><p>Browser extension that shows any website's mobile and desktop views at the same time — one click drops a realistic phone frame on the page. True mobile mode: sites load as a real phone, not a squeezed desktop. 24 device presets, synced scroll, works offline, no tracking.</p>
-        <div class="tags"><span>True Mobile Mode</span><span>24 Device Presets</span><span>Offline · No Tracking</span></div><div class="work-links"><a class="gh" href="https://github.com/moinul-dev/dualview" target="_blank" rel="noopener" aria-label="DualView GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://cubesolve.moinulstudio.xyz/dualview-privacy" target="_blank" rel="noopener">Privacy ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20DualView%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v6" data-cat="apps">
+        <div class="work-visual v6"><img class="shot v6" src="work-shots/dualview.webp" alt="DualView extension multi-device preview screenshot" loading="lazy" width="800" height="600"><div class="work-top v6"><span>06 / CHROME EXTENSION</span><span class="live v6">● CHROME + BRAVE</span></div></div>
+        <div class="work-body v6"><h3>DualView</h3><p>Browser extension that shows any website's mobile and desktop views at the same time — one click drops a realistic phone frame on the page. True mobile mode: sites load as a real phone, not a squeezed desktop. 24 device presets, synced scroll, works offline, no tracking.</p>
+        <div class="tags v6"><span>True Mobile Mode</span><span>24 Device Presets</span><span>Offline · No Tracking</span></div><div class="work-links v6"><a class="gh" href="https://github.com/moinul-dev/dualview" target="_blank" rel="noopener" aria-label="DualView GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://cubesolve.moinulstudio.xyz/dualview-privacy" target="_blank" rel="noopener">Privacy ↗</a><a class="want v6" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20DualView%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/trioforge.webp" alt="TrioForge AI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>07 / AI SEO TEAM</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>TrioForge AI</h3><p>A 3-agent AI SEO team with real subscriptions: free homepage audit scored /100, copy-paste fix code and content briefs in 12 languages — plus Starter ($19/৳499) and Pro ($29/৳999) plans with full-site audit, competitor comparison, saved score history and PDF reports. Accounts with password reset, manual payments (Binance USDT BEP20, Payoneer contact-first, bKash/Nagad/Rocket/Upay Personal), peak-level security headers, and a top-SaaS-standard redesign with auth card, category score bars and FAQ. No fake numbers, ever.</p>
-        <div class="tags"><span>AI Agents</span><span>Subscriptions $19/$29</span><span>Full-Site Audit</span></div><div class="work-links"><a href="https://trioforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/trioforge-ai" target="_blank" rel="noopener" aria-label="TrioForge AI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/creators/moinul" target="_blank" rel="noopener">Agensi skill ($15) ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TrioForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v7" data-cat="ai">
+        <div class="work-visual v7"><img class="shot v7" src="work-shots/trioforge.webp" alt="TrioForge AI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v7"><span>07 / AI SEO TEAM</span><span class="live v7">● LIVE</span></div></div>
+        <div class="work-body v7"><h3>TrioForge AI</h3><p>A 3-agent AI SEO team with real subscriptions: free homepage audit scored /100, copy-paste fix code and content briefs in 12 languages — plus Starter ($19/৳499) and Pro ($29/৳999) plans with full-site audit, competitor comparison, saved score history and PDF reports. Accounts with password reset, manual payments (Binance USDT BEP20, Payoneer contact-first, bKash/Nagad/Rocket/Upay Personal), peak-level security headers, and a top-SaaS-standard redesign with auth card, category score bars and FAQ. No fake numbers, ever.</p>
+        <div class="tags v7"><span>AI Agents</span><span>Subscriptions $19/$29</span><span>Full-Site Audit</span></div><div class="work-links v7"><a href="https://trioforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/trioforge-ai" target="_blank" rel="noopener" aria-label="TrioForge AI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/creators/moinul" target="_blank" rel="noopener">Agensi skill ($15) ↗</a><a class="want v7" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TrioForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/reportforge.webp" alt="ReportForge AI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>08 / AI RESEARCH TOOL</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>ReportForge AI</h3><p>Type any topic, get a structured AI research report in Bangla or English — summary, key findings, pros &amp; cons, risks, recommendations and next steps. Download as PDF or Excel. Free, no login, works offline as an app.</p>
-        <div class="tags"><span>AI Reports</span><span>Bangla + English</span><span>PDF · Excel</span></div><div class="work-links"><a href="https://reportforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reportforge-ai" target="_blank" rel="noopener" aria-label="ReportForge AI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReportForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v8" data-cat="ai">
+        <div class="work-visual v8"><img class="shot v8" src="work-shots/reportforge.webp" alt="ReportForge AI live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v8"><span>08 / AI RESEARCH TOOL</span><span class="live v8">● LIVE</span></div></div>
+        <div class="work-body v8"><h3>ReportForge AI</h3><p>Type any topic, get a structured AI research report in Bangla or English — summary, key findings, pros &amp; cons, risks, recommendations and next steps. Download as PDF or Excel. Free, no login, works offline as an app.</p>
+        <div class="tags v8"><span>AI Reports</span><span>Bangla + English</span><span>PDF · Excel</span></div><div class="work-links v8"><a href="https://reportforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reportforge-ai" target="_blank" rel="noopener" aria-label="ReportForge AI GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v8" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReportForge%20AI%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/boardloft.webp" alt="BoardLoft live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>09 / CHROME EXTENSION</span><span class="live">● CHROME + BRAVE</span></div></div>
-        <div class="work-body"><h3>BoardLoft</h3><p>Bookmark manager for Chrome, Edge &amp; Brave that turns the new tab into a visual workspace — pages and colour-coded boards, smooth drag &amp; drop, Ctrl+Shift+Y quick save, smart search, privacy blur, import &amp; JSON backup, trash restore. Free, 100% local, no login or tracking.</p>
-        <div class="tags"><span>Pages &amp; Boards</span><span>Quick Save</span><span>Privacy Blur</span></div><div class="work-links"><a href="https://boardloft.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/boardloft" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20BoardLoft%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v9" data-cat="apps">
+        <div class="work-visual v9"><img class="shot v9" src="work-shots/boardloft.webp" alt="BoardLoft live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v9"><span>09 / CHROME EXTENSION</span><span class="live v9">● CHROME + BRAVE</span></div></div>
+        <div class="work-body v9"><h3>BoardLoft</h3><p>Bookmark manager for Chrome, Edge &amp; Brave that turns the new tab into a visual workspace — pages and colour-coded boards, smooth drag &amp; drop, Ctrl+Shift+Y quick save, smart search, privacy blur, import &amp; JSON backup, trash restore. Free, 100% local, no login or tracking.</p>
+        <div class="tags v9"><span>Pages &amp; Boards</span><span>Quick Save</span><span>Privacy Blur</span></div><div class="work-links v9"><a href="https://boardloft.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/boardloft" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v9" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20BoardLoft%20on%20your%20portfolio.%20I%20want%20a%20Chrome%20extension%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/vexlo.webp" alt="Vexlo live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>10 / ANDROID VPN APP</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>Vexlo</h3><p>Free VPN app for Android with one-tap OpenVPN connection to free public relays worldwide — live traffic graph, locations with ping, ad-blocking DNS, custom DNS, split tunneling, speed test and data usage history. No account, no ads.</p>
-        <div class="tags"><span>OpenVPN</span><span>Free Relays</span><span>No Account</span></div><div class="work-links"><a href="https://vexlo.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/vexlo/releases/latest/download/Vexlo-1.0.apk" target="_blank" rel="noopener">⬇ Download APK</a><a class="gh" href="https://github.com/moinul-dev/vexlo" target="_blank" rel="noopener" aria-label="Vexlo GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vexlo%20on%20your%20portfolio.%20I%20want%20an%20Android%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v10" data-cat="apps">
+        <div class="work-visual v10"><img class="shot v10" src="work-shots/vexlo.webp" alt="Vexlo live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v10"><span>10 / ANDROID VPN APP</span><span class="live v10">● LIVE</span></div></div>
+        <div class="work-body v10"><h3>Vexlo</h3><p>Free VPN app for Android with one-tap OpenVPN connection to free public relays worldwide — live traffic graph, locations with ping, ad-blocking DNS, custom DNS, split tunneling, speed test and data usage history. No account, no ads.</p>
+        <div class="tags v10"><span>OpenVPN</span><span>Free Relays</span><span>No Account</span></div><div class="work-links v10"><a href="https://vexlo.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/vexlo/releases/latest/download/Vexlo-1.0.apk" target="_blank" rel="noopener">⬇ Download APK</a><a class="gh" href="https://github.com/moinul-dev/vexlo" target="_blank" rel="noopener" aria-label="Vexlo GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v10" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vexlo%20on%20your%20portfolio.%20I%20want%20an%20Android%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/vorniq.webp" alt="Vorniq live website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>11 / AI LANGUAGE MODEL</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>Vorniq</h3><p>Built by Md. Moinul Islam — formerly MoinulLM. A tiny Bangla-first study model trained from scratch: 13.6M parameters, own BPE tokenizer, Bangla Wikipedia (CC BY-SA), 10,000 steps on free Kaggle GPU ($0), best val loss 1.801. Ghorer Lab home-science + Bhuler Lab mistake-finding, Banglish-friendly. Honest dashboard with real loss curve, samples and published failures — proof demo, not ChatGPT.</p>
-        <div class="tags"><span>13.6M Params</span><span>Trained From Scratch</span><span>Open Data</span></div><div class="work-links"><a href="https://vorniq.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/moinullm" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vorniq%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v11" data-cat="ai">
+        <div class="work-visual v11"><img class="shot v11" src="work-shots/vorniq.webp" alt="Vorniq live website screenshot" loading="lazy" width="800" height="600"><div class="work-top v11"><span>11 / AI LANGUAGE MODEL</span><span class="live v11">● LIVE</span></div></div>
+        <div class="work-body v11"><h3>Vorniq</h3><p>Built by Md. Moinul Islam — formerly MoinulLM. A tiny Bangla-first study model trained from scratch: 13.6M parameters, own BPE tokenizer, Bangla Wikipedia (CC BY-SA), 10,000 steps on free Kaggle GPU ($0), best val loss 1.801. Ghorer Lab home-science + Bhuler Lab mistake-finding, Banglish-friendly. Honest dashboard with real loss curve, samples and published failures — proof demo, not ChatGPT.</p>
+        <div class="tags v11"><span>13.6M Params</span><span>Trained From Scratch</span><span>Open Data</span></div><div class="work-links v11"><a href="https://vorniq.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/moinullm" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v11" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Vorniq%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20audience.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/tapvibe.webp" alt="TapVibe digital business card app screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>12 / DIGITAL BUSINESS CARD SAAS</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>TapVibe — Smart Digital Business Card SaaS</h3><p>Your card, one tap away — share by QR code, NFC tap or link with 12 card templates, a paper-card OCR scanner, contacts CRM, analytics and a team console. Installable PWA that works offline; the person you meet needs no app.</p>
-        <div class="tags"><span>HTML/CSS/JS</span><span>PWA</span><span>Cloudflare Pages</span><span>Web NFC</span><span>OCR</span></div><div class="work-links"><a href="https://tapvibe.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/tapvibe" target="_blank" rel="noopener" aria-label="TapVibe GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/skills/tapvibe-card-pro" target="_blank" rel="noopener">TapVibe Card Pro $9 ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TapVibe%20on%20your%20portfolio.%20I%20want%20a%20digital%20business%20card%20app%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v12" data-cat="apps">
+        <div class="work-visual v12"><img class="shot v12" src="work-shots/tapvibe.webp" alt="TapVibe digital business card app screenshot" loading="lazy" width="800" height="600"><div class="work-top v12"><span>12 / DIGITAL BUSINESS CARD SAAS</span><span class="live v12">● LIVE</span></div></div>
+        <div class="work-body v12"><h3>TapVibe — Smart Digital Business Card SaaS</h3><p>Your card, one tap away — share by QR code, NFC tap or link with 12 card templates, a paper-card OCR scanner, contacts CRM, analytics and a team console. Installable PWA that works offline; the person you meet needs no app.</p>
+        <div class="tags v12"><span>HTML/CSS/JS</span><span>PWA</span><span>Cloudflare Pages</span><span>Web NFC</span><span>OCR</span></div><div class="work-links v12"><a href="https://tapvibe.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/tapvibe" target="_blank" rel="noopener" aria-label="TapVibe GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/skills/tapvibe-card-pro" target="_blank" rel="noopener">TapVibe Card Pro $9 ↗</a><a class="want v12" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20TapVibe%20on%20your%20portfolio.%20I%20want%20a%20digital%20business%20card%20app%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/mintcrawl.webp" alt="MintCrawl web data API website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>13 / WEB DATA API + MCP</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>MintCrawl — Any Website. Clean Data.</h3><p>Firecrawl-style web-data platform: scrape, search, map, crawl, email, extract and batch tools as a REST API plus a remote MCP server for Claude, ChatGPT and Cursor. Accounts, API keys, monthly credits, manual payments and a dashboard — free tier included.</p>
-        <div class="tags"><span>REST API</span><span>MCP Server</span><span>Cloudflare Workers</span><span>AI Tools</span></div><div class="work-links"><a href="https://mintcrawl.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener" aria-label="MintCrawl GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/skills/mintcrawl-pro-toolkit" target="_blank" rel="noopener">MintCrawl Pro Toolkit $12 ↗</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MintCrawl%20on%20your%20portfolio.%20I%20want%20a%20web%20data%20API%20tool%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v13" data-cat="ai">
+        <div class="work-visual v13"><img class="shot v13" src="work-shots/mintcrawl.webp" alt="MintCrawl web data API website screenshot" loading="lazy" width="800" height="600"><div class="work-top v13"><span>13 / WEB DATA API + MCP</span><span class="live v13">● LIVE</span></div></div>
+        <div class="work-body v13"><h3>MintCrawl — Any Website. Clean Data.</h3><p>Firecrawl-style web-data platform: scrape, search, map, crawl, email, extract and batch tools as a REST API plus a remote MCP server for Claude, ChatGPT and Cursor. Accounts, API keys, monthly credits, manual payments and a dashboard — free tier included.</p>
+        <div class="tags v13"><span>REST API</span><span>MCP Server</span><span>Cloudflare Workers</span><span>AI Tools</span></div><div class="work-links v13"><a href="https://mintcrawl.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener" aria-label="MintCrawl GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://www.agensi.io/skills/mintcrawl-pro-toolkit" target="_blank" rel="noopener">MintCrawl Pro Toolkit $12 ↗</a><a class="want v13" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MintCrawl%20on%20your%20portfolio.%20I%20want%20a%20web%20data%20API%20tool%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="web">
-        <div class="work-visual"><img class="shot" src="work-shots/dekho.webp" alt="Dekho free movies and live TV website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>14 / FREE STREAMING — NO ADS</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>Dekho — Free Movies &amp; Live TV, No Ads</h3><p>A legal free streaming site for Bangladesh: Bangla cinema &amp; natok from official channels, public-domain classics, Creative Commons open movies and official live news TV — 53 verified titles, 9 live channels, zero ads, no login, no payment. Bangla UI, hero spotlight, Top 10, search, watchlist and installable PWA.</p>
-        <div class="tags"><span>Streaming PWA</span><span>Legal / CC Content</span><span>Live TV</span></div><div class="work-links"><a href="https://dekho.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/dekho" target="_blank" rel="noopener" aria-label="Dekho GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Dekho%20on%20your%20portfolio.%20I%20want%20a%20streaming%20%2F%20media%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v14" data-cat="web">
+        <div class="work-visual v14"><img class="shot v14" src="work-shots/dekho.webp" alt="Dekho free movies and live TV website screenshot" loading="lazy" width="800" height="600"><div class="work-top v14"><span>14 / FREE STREAMING — NO ADS</span><span class="live v14">● LIVE</span></div></div>
+        <div class="work-body v14"><h3>Dekho — Free Movies &amp; Live TV, No Ads</h3><p>A legal free streaming site for Bangladesh: Bangla cinema &amp; natok from official channels, public-domain classics, Creative Commons open movies and official live news TV — 53 verified titles, 9 live channels, zero ads, no login, no payment. Bangla UI, hero spotlight, Top 10, search, watchlist and installable PWA.</p>
+        <div class="tags v14"><span>Streaming PWA</span><span>Legal / CC Content</span><span>Live TV</span></div><div class="work-links v14"><a href="https://dekho.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/dekho" target="_blank" rel="noopener" aria-label="Dekho GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v14" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Dekho%20on%20your%20portfolio.%20I%20want%20a%20streaming%20%2F%20media%20website%20like%20this%20for%20my%20brand.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="apps">
-        <div class="work-visual"><img class="shot" src="work-shots/typestalgic.webp" alt="Typestalgic typewriter writing app screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>15 / TYPEWRITER WRITER + KEYBOARD</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>Typestalgic — Nostalgic Typewriter Writer</h3><p>Write like it&rsquo;s 1962: a mechanical typewriter in the browser and on Android. Authentic no-delete mode with overtype, cross-out and correction fluid, irregular ink on every character, synthesised key clacks and margin bell, red/black ribbon, typing replay, and PDF, DOCX, Markdown, TXT and PNG export. Plus Typestalgic Keyboard 2.0 — a real Android keyboard with round typewriter keys, clack sounds, English/Bangla/Hindi/Arabic/Spanish/French/German, clipboard history, stickers, GIFs, voice typing, translate, one-handed and floating modes in WhatsApp and everywhere; typing stays on the phone. Free, offline, no account.</p>
-        <div class="tags"><span>PWA + Android</span><span>Keyboard IME</span><span>Bangla Phonetic</span></div><div class="work-links"><a href="https://typestalgic.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/typestalgic/releases/latest/download/Typestalgic-1.0.apk" target="_blank" rel="noopener">⬇ Download APK</a><a href="https://github.com/moinul-dev/typestalgic/releases/latest/download/Typestalgic-Keyboard-2.1.apk" target="_blank" rel="noopener">⌨ Keyboard APK</a><a class="gh" href="https://github.com/moinul-dev/typestalgic" target="_blank" rel="noopener" aria-label="Typestalgic GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Typestalgic%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v15" data-cat="apps">
+        <div class="work-visual v15"><img class="shot v15" src="work-shots/typestalgic.webp" alt="Typestalgic typewriter writing app screenshot" loading="lazy" width="800" height="600"><div class="work-top v15"><span>15 / TYPEWRITER WRITER + KEYBOARD</span><span class="live v15">● LIVE</span></div></div>
+        <div class="work-body v15"><h3>Typestalgic — Nostalgic Typewriter Writer</h3><p>Write like it&rsquo;s 1962: a mechanical typewriter in the browser and on Android. Authentic no-delete mode with overtype, cross-out and correction fluid, irregular ink on every character, synthesised key clacks and margin bell, red/black ribbon, typing replay, and PDF, DOCX, Markdown, TXT and PNG export. Plus Typestalgic Keyboard 2.0 — a real Android keyboard with round typewriter keys, clack sounds, English/Bangla/Hindi/Arabic/Spanish/French/German, clipboard history, stickers, GIFs, voice typing, translate, one-handed and floating modes in WhatsApp and everywhere; typing stays on the phone. Free, offline, no account.</p>
+        <div class="tags v15"><span>PWA + Android</span><span>Keyboard IME</span><span>Bangla Phonetic</span></div><div class="work-links v15"><a href="https://typestalgic.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a href="https://github.com/moinul-dev/typestalgic/releases/latest/download/Typestalgic-1.0.apk" target="_blank" rel="noopener">⬇ Download APK</a><a href="https://github.com/moinul-dev/typestalgic/releases/latest/download/Typestalgic-Keyboard-2.1.apk" target="_blank" rel="noopener">⌨ Keyboard APK</a><a class="gh" href="https://github.com/moinul-dev/typestalgic" target="_blank" rel="noopener" aria-label="Typestalgic GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v15" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Typestalgic%20on%20your%20portfolio.%20I%20want%20a%20web%20app%20like%20this.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/clientforge.webp" alt="ClientForge agent skill pack banner" loading="lazy" width="800" height="600"><div class="work-top"><span>16 / AGENT SKILL PACK</span><span class="live">● OPEN SOURCE</span></div></div>
-        <div class="work-body"><h3>ClientForge — 12 Agent Skills for Freelancers</h3><p>An open-source skill pack that turns Claude Code or Codex into a freelance client-getting team: offer building, niche picking, homepage gap audits, cold email and follow-up drafts, LinkedIn outreach, reply handling, demo briefs, proposals, pricing, case studies and onboarding — with approval before anything is sent. Free core, MIT licensed — plus <strong>ClientForge Pro</strong> ($19) with templates, tracker and niche packs.</p>
-        <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex</span><span>Open Source</span></div><div class="work-links"><a href="https://github.com/moinul-dev/clientforge-skills" target="_blank" rel="noopener">Get it on GitHub ↗</a><a href="https://www.agensi.io/skills/clientforge-pro-12-freelance-client-getting-skills" target="_blank" rel="noopener">ClientForge Pro $19 ↗</a><a class="gh" href="https://github.com/moinul-dev/clientforge-skills" target="_blank" rel="noopener" aria-label="ClientForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ClientForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v16" data-cat="ai">
+        <div class="work-visual v16"><img class="shot v16" src="work-shots/clientforge.webp" alt="ClientForge agent skill pack banner" loading="lazy" width="800" height="600"><div class="work-top v16"><span>16 / AGENT SKILL PACK</span><span class="live v16">● OPEN SOURCE</span></div></div>
+        <div class="work-body v16"><h3>ClientForge — 12 Agent Skills for Freelancers</h3><p>An open-source skill pack that turns Claude Code or Codex into a freelance client-getting team: offer building, niche picking, homepage gap audits, cold email and follow-up drafts, LinkedIn outreach, reply handling, demo briefs, proposals, pricing, case studies and onboarding — with approval before anything is sent. Free core, MIT licensed — plus <strong>ClientForge Pro</strong> ($19) with templates, tracker and niche packs.</p>
+        <div class="tags v16"><span>Agent Skills</span><span>Claude Code</span><span>Codex</span><span>Open Source</span></div><div class="work-links v16"><a href="https://github.com/moinul-dev/clientforge-skills" target="_blank" rel="noopener">Get it on GitHub ↗</a><a href="https://www.agensi.io/skills/clientforge-pro-12-freelance-client-getting-skills" target="_blank" rel="noopener">ClientForge Pro $19 ↗</a><a class="gh" href="https://github.com/moinul-dev/clientforge-skills" target="_blank" rel="noopener" aria-label="ClientForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v16" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ClientForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/fit4gb.webp" alt="Fit4GB leaderboard website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>17 / RAM-BUDGET TEST FOR AI APPS</span><span class="live">● OPEN SOURCE</span></div></div>
-        <div class="work-body"><h3>Fit4GB — Prove Your AI App Runs on a 4GB Laptop</h3><p>A RAM-budget test for AI apps on 4GB laptops: one command measures your app&rsquo;s real peak RAM and kills it before it can freeze a small machine. CLI, GitHub Action that flags pull requests over budget, a README badge and a public leaderboard — built and measured against a 13-year-old Fujitsu laptop in Bangladesh. Free and open source.</p>
-        <div class="tags"><span>CLI</span><span>GitHub Action</span><span>Open Source</span><span>Low-End Laptops</span></div><div class="work-links"><a href="https://fit4gb.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/fit4gb" target="_blank" rel="noopener" aria-label="Fit4GB GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Fit4GB%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v17" data-cat="ai">
+        <div class="work-visual v17"><img class="shot v17" src="work-shots/fit4gb.webp" alt="Fit4GB leaderboard website screenshot" loading="lazy" width="800" height="600"><div class="work-top v17"><span>17 / RAM-BUDGET TEST FOR AI APPS</span><span class="live v17">● OPEN SOURCE</span></div></div>
+        <div class="work-body v17"><h3>Fit4GB — Prove Your AI App Runs on a 4GB Laptop</h3><p>A RAM-budget test for AI apps on 4GB laptops: one command measures your app&rsquo;s real peak RAM and kills it before it can freeze a small machine. CLI, GitHub Action that flags pull requests over budget, a README badge and a public leaderboard — built and measured against a 13-year-old Fujitsu laptop in Bangladesh. Free and open source.</p>
+        <div class="tags v17"><span>CLI</span><span>GitHub Action</span><span>Open Source</span><span>Low-End Laptops</span></div><div class="work-links v17"><a href="https://fit4gb.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/fit4gb" target="_blank" rel="noopener" aria-label="Fit4GB GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v17" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20Fit4GB%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/zeroship.webp" alt="ZeroShip showcase website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>18 / SHIP AI PRODUCTS WITH $0</span><span class="live">● OPEN SOURCE</span></div></div>
-        <div class="work-body"><h3>ZeroShip — Ship an AI Product with $0 and No Credit Card</h3><p>Ship an AI product with $0 and no credit card: 13 agent skills that take Claude Code or Codex from idea to launch on free tiers, a $0-stack audit CLI that scores your project 0&ndash;100 and names the free replacement for every paid dependency, a GitHub Action, a README badge and a public showcase &mdash; proven by 17 live products shipped from Bangladesh. Free and open source.</p>
-        <div class="tags"><span>Agent Skills</span><span>Audit CLI</span><span>GitHub Action</span><span>Open Source</span></div><div class="work-links"><a href="https://zeroship.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/zeroship" target="_blank" rel="noopener" aria-label="ZeroShip GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ZeroShip%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v18" data-cat="ai">
+        <div class="work-visual v18"><img class="shot v18" src="work-shots/zeroship.webp" alt="ZeroShip showcase website screenshot" loading="lazy" width="800" height="600"><div class="work-top v18"><span>18 / SHIP AI PRODUCTS WITH $0</span><span class="live v18">● OPEN SOURCE</span></div></div>
+        <div class="work-body v18"><h3>ZeroShip — Ship an AI Product with $0 and No Credit Card</h3><p>Ship an AI product with $0 and no credit card: 13 agent skills that take Claude Code or Codex from idea to launch on free tiers, a $0-stack audit CLI that scores your project 0&ndash;100 and names the free replacement for every paid dependency, a GitHub Action, a README badge and a public showcase &mdash; proven by 17 live products shipped from Bangladesh. Free and open source.</p>
+        <div class="tags v18"><span>Agent Skills</span><span>Audit CLI</span><span>GitHub Action</span><span>Open Source</span></div><div class="work-links v18"><a href="https://zeroship.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/zeroship" target="_blank" rel="noopener" aria-label="ZeroShip GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v18" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ZeroShip%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/reelforge.webp" alt="ReelForge landing website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>19 / PRODUCT LINK IN, REEL OUT</span><span class="live">● OPEN SOURCE</span></div></div>
-        <div class="work-body"><h3>ReelForge — Product Link In, Promo Reel Out</h3><p>Give your agent a product link and get a ready-to-post promo reel: 9 agent skills for Claude Code and Codex — hook-first script, real screenshots instead of drawn cards, your voice or free TTS, word-synced captions, exactly one platform CTA (Instagram FOLLOW, YouTube SUBSCRIBE), cover thumbnail and caption pack — rendered locally with ffmpeg and Pillow for $0, no paid AI video generator. Free and open source.</p>
-        <div class="tags"><span>Agent Skills</span><span>Promo Reels</span><span>ffmpeg</span><span>Open Source</span></div><div class="work-links"><a href="https://reelforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reelforge" target="_blank" rel="noopener" aria-label="ReelForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReelForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v19" data-cat="ai">
+        <div class="work-visual v19"><img class="shot v19" src="work-shots/reelforge.webp" alt="ReelForge landing website screenshot" loading="lazy" width="800" height="600"><div class="work-top v19"><span>19 / PRODUCT LINK IN, REEL OUT</span><span class="live v19">● OPEN SOURCE</span></div></div>
+        <div class="work-body v19"><h3>ReelForge — Product Link In, Promo Reel Out</h3><p>Give your agent a product link and get a ready-to-post promo reel: 9 agent skills for Claude Code and Codex — hook-first script, real screenshots instead of drawn cards, your voice or free TTS, word-synced captions, exactly one platform CTA (Instagram FOLLOW, YouTube SUBSCRIBE), cover thumbnail and caption pack — rendered locally with ffmpeg and Pillow for $0, no paid AI video generator. Free and open source.</p>
+        <div class="tags v19"><span>Agent Skills</span><span>Promo Reels</span><span>ffmpeg</span><span>Open Source</span></div><div class="work-links v19"><a href="https://reelforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/reelforge" target="_blank" rel="noopener" aria-label="ReelForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v19" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20ReelForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/agencyforge.webp" alt="AgencyForge bundle website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>20 / FIND. AUDIT. CLOSE.</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>AgencyForge — Find Clients. Audit Their Sites. Close Them.</h3><p>One $49/month bundle for agencies and freelancers: MintCrawl Pro finds leads and web data, TrioForge AI Pro audits prospect websites with client-ready PDF reports, and ClientForge Pro&rsquo;s 12 skills turn those audits into outreach that gets replies. Free tools to start, no card needed, manual activation usually within 24 hours.</p>
-        <div class="tags"><span>Agency Suite</span><span>SEO Audit</span><span>Lead Data</span><span>$49/mo Bundle</span></div><div class="work-links"><a href="https://agencyforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/agencyforge" target="_blank" rel="noopener" aria-label="AgencyForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20AgencyForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v20" data-cat="ai">
+        <div class="work-visual v20"><img class="shot v20" src="work-shots/agencyforge.webp" alt="AgencyForge bundle website screenshot" loading="lazy" width="800" height="600"><div class="work-top v20"><span>20 / FIND. AUDIT. CLOSE.</span><span class="live v20">● LIVE</span></div></div>
+        <div class="work-body v20"><h3>AgencyForge — Find Clients. Audit Their Sites. Close Them.</h3><p>One $49/month bundle for agencies and freelancers: MintCrawl Pro finds leads and web data, TrioForge AI Pro audits prospect websites with client-ready PDF reports, and ClientForge Pro&rsquo;s 12 skills turn those audits into outreach that gets replies. Free tools to start, no card needed, manual activation usually within 24 hours.</p>
+        <div class="tags v20"><span>Agency Suite</span><span>SEO Audit</span><span>Lead Data</span><span>$49/mo Bundle</span></div><div class="work-links v20"><a href="https://agencyforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/agencyforge" target="_blank" rel="noopener" aria-label="AgencyForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v20" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20AgencyForge%20on%20your%20portfolio.%20I%20want%20an%20AI%20tool%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/motionforge.webp" alt="MotionForge animated website prompt library screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>21 / SITES THAT MOVE</span><span class="live">● LIVE</span></div></div>
-        <div class="work-body"><h3>MotionForge — Animated Website Prompts That Ship</h3><p>32 premium copy-paste design prompts for animated websites, every one with a live animated preview: pick a design, copy the full spec into Claude, Cursor, Lovable or Bolt, and ship a page that moves. 8 prompts free, Pro $19 lifetime with monthly drops — no subscription.</p>
-        <div class="tags"><span>Prompt Library</span><span>Live Previews</span><span>Web Design</span><span>$19 Lifetime</span></div><div class="work-links"><a href="https://motionforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/motionforge" target="_blank" rel="noopener" aria-label="MotionForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MotionForge%20on%20your%20portfolio.%20I%20want%20an%20animated%20website%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v21" data-cat="ai">
+        <div class="work-visual v21"><img class="shot v21" src="work-shots/motionforge.webp" alt="MotionForge animated website prompt library screenshot" loading="lazy" width="800" height="600"><div class="work-top v21"><span>21 / SITES THAT MOVE</span><span class="live v21">● LIVE</span></div></div>
+        <div class="work-body v21"><h3>MotionForge — Animated Website Prompts That Ship</h3><p>32 premium copy-paste design prompts for animated websites, every one with a live animated preview: pick a design, copy the full spec into Claude, Cursor, Lovable or Bolt, and ship a page that moves. 8 prompts free, Pro $19 lifetime with monthly drops — no subscription.</p>
+        <div class="tags v21"><span>Prompt Library</span><span>Live Previews</span><span>Web Design</span><span>$19 Lifetime</span></div><div class="work-links v21"><a href="https://motionforge.moinulstudio.xyz" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/motionforge" target="_blank" rel="noopener" aria-label="MotionForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v21" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20MotionForge%20on%20your%20portfolio.%20I%20want%20an%20animated%20website%20like%20this%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
-      <article class="work reveal" data-cat="ai">
-        <div class="work-visual"><img class="shot" src="work-shots/humanforge.webp" alt="HumanForge showcase website screenshot" loading="lazy" width="800" height="600"><div class="work-top"><span>22 / MAKE IT LOOK HUMAN</span><span class="live">● OPEN SOURCE</span></div></div>
-        <div class="work-body"><h3>HumanForge — Anti-AI-Look Design Intelligence</h3><p>An open-source design skill for Claude Code, Codex and Cursor: 42 committed design directions, 64 palettes, 44 type pairings, motion recipes — and an AI-look detector CLI that scores how generic a page looks, with concrete fixes, before it ships.</p>
-        <div class="tags"><span>Agent Skill</span><span>Design System</span><span>Detector CLI</span><span>Open Source</span></div><div class="work-links"><a href="https://humanforge-e0p.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/humanforge" target="_blank" rel="noopener" aria-label="HumanForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20HumanForge%20on%20your%20portfolio.%20I%20want%20a%20website%20that%20looks%20human-made%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
+      <article class="work reveal v22" data-cat="ai">
+        <div class="work-visual v22"><img class="shot v22" src="work-shots/humanforge.webp" alt="HumanForge showcase website screenshot" loading="lazy" width="800" height="600"><div class="work-top v22"><span>22 / MAKE IT LOOK HUMAN</span><span class="live v22">● OPEN SOURCE</span></div></div>
+        <div class="work-body v22"><h3>HumanForge — Anti-AI-Look Design Intelligence</h3><p>An open-source design skill for Claude Code, Codex and Cursor: 42 committed design directions, 64 palettes, 44 type pairings, motion recipes — and an AI-look detector CLI that scores how generic a page looks, with concrete fixes, before it ships.</p>
+        <div class="tags v22"><span>Agent Skill</span><span>Design System</span><span>Detector CLI</span><span>Open Source</span></div><div class="work-links v22"><a href="https://humanforge-e0p.pages.dev" target="_blank" rel="noopener">Live Preview ↗</a><a class="gh" href="https://github.com/moinul-dev/humanforge" target="_blank" rel="noopener" aria-label="HumanForge GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a class="want v22" href="https://wa.me/8801618043931?text=Hi%20Moinul%21%20I%20saw%20HumanForge%20on%20your%20portfolio.%20I%20want%20a%20website%20that%20looks%20human-made%20for%20my%20business.%20Can%20you%20build%20a%20free%20demo%3F" target="_blank" rel="noopener">I want one like this →</a></div></div>
       </article>
   </div>
 </div></section>
 
-<section id="why"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Why us</span>
+<section id="why"><div class="wrap v3">
+  <div class="sec-head reveal v3"><span class="sec-tag v3">Why us</span>
     <h2>More than just a pretty page.</h2>
     <p>Every screen is shaped with intention — from the first headline to the button your visitor taps.</p></div>
   <div class="bento">
     <div class="bento-big reveal"><div class="inner"><h3>Demo-First, Always</h3>
       <p>You approve a real, working homepage on your own phone before spending a dollar. No deposits on promises, no surprises at delivery.</p></div></div>
     <div class="bento-col">
-      <div class="bento-card reveal"><div class="icon-sq">⚡</div><h3>Fast Turnaround</h3>
+      <div class="bento-card reveal"><div class="icon-sq">48h</div><h3>Fast Turnaround</h3>
         <p>Link-in-bio in 24 hours. Landing pages and portfolios in 48–72 hours, with updates on WhatsApp while I build.</p></div>
       <div class="bento-card reveal"><div class="icon-sq">◎</div><h3>Built to Convert</h3>
         <p>Mobile-first layouts, one clear action per screen, and copy written around what your audience actually does next.</p></div>
@@ -514,8 +642,8 @@ img{max-width:100%}
   </div>
 </div></section>
 
-<section id="process"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Process</span>
+<section id="process"><div class="wrap v4">
+  <div class="sec-head reveal v4"><span class="sec-tag v4">Process</span>
     <h2>From Idea to Live Site.</h2>
     <p>See it live before you spend a dollar — a simple, honest workflow from first message to launch day.</p></div>
   <div class="process-grid">
@@ -528,12 +656,12 @@ img{max-width:100%}
     <div class="step reveal"><div class="step-top"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>04</span></div>
       <h3>Launch &amp; Own It</h3><p>Final 50% on delivery. Live on your own domain with free SSL — fully yours, forever.</p></div>
   </div>
-  <div class="center-cta reveal"><a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a></div>
+  <div class="center-cta reveal"><a class="btn btn-lime v2" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Start a Project</a></div>
 </div></section>
 
 <section id="about" class="about"><div class="wrap about-grid">
   <div class="about-visual reveal" aria-hidden="true"><div class="mono">M<em>.</em></div></div>
-  <div class="reveal">
+  <div class="reveal v1">
     <h2>About Us</h2>
     <div class="kicker">MOINUL STUDIO</div>
     <p>I'm Moinul Islam — I design and launch clean, fast websites, landing pages and micro-SaaS tools for creators, freelancers and small brands, from Dhaka to the world.</p>
@@ -541,14 +669,14 @@ img{max-width:100%}
     <div class="socials">
       <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
       <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-      <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a>
+      <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">@</a>
     </div>
-    <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Get In Touch</a>
+    <a class="btn btn-lime v3" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20start%20a%20project.%20Can%20you%20build%20a%20free%20live%20homepage%20demo%20first%3F" target="_blank" rel="noopener">Get In Touch</a>
   </div>
 </div></section>
 
-<section class="stats"><div class="wrap">
-  <h2 class="reveal">Numbers That Speak Volumes</h2>
+<section class="stats"><div class="wrap v5">
+  <h2 class="reveal v2">Numbers That Speak Volumes</h2>
   <div class="stats-grid">
     <div class="stat reveal"><b data-count="11">0</b><span>Live Products Shipped</span></div>
     <div class="stat reveal"><b><span data-count="72">0</span>h</b><span>Fastest Full Delivery</span></div>
@@ -557,8 +685,8 @@ img{max-width:100%}
   </div>
 </div></section>
 
-<section id="proof"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Proof</span>
+<section id="proof"><div class="wrap v6">
+  <div class="sec-head reveal v5"><span class="sec-tag v5">Proof</span>
     <h2>Built, Not Promised.</h2>
     <p>No stock testimonials — open any product above and judge the work yourself.</p></div>
   <div class="proof-grid">
@@ -573,78 +701,78 @@ img{max-width:100%}
   </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">Pricing</span>
+<section id="pricing"><div class="wrap v7">
+  <div class="sec-head reveal v6"><span class="sec-tag v6">Pricing</span>
     <h2>Simple Pricing.</h2>
     <p>Start with a free live homepage preview. You only pay when you love the design — 50% upfront, 50% on delivery.</p></div>
   <div class="price-grid">
     <div class="price reveal"><div class="plan">Link-in-Bio</div>
       <div class="amount">$39 <small>/ one-time</small></div>
       <p class="for">Your brand, not Linktree's. Free demo first, no hidden fees.</p>
-      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27m%20interested%20in%20the%20Custom%20Link-in-Bio%20package%20(%2439)." target="_blank" rel="noopener">Get Started</a>
+      <a class="btn btn-lime v4" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27m%20interested%20in%20the%20Custom%20Link-in-Bio%20package%20(%2439)." target="_blank" rel="noopener">Get Started</a>
       <ul><li>Replace Linktree with your own brand</li><li>Mobile-first dark or light theme</li><li>Hosted free on Cloudflare Pages</li><li>Delivered in 24 hours</li></ul>
       <p class="alt"><a href="mailto:hello@moinulstudio.xyz?subject=Free%20demo%20%E2%80%94%20Link-in-Bio%20package%20%28%2439%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Link-in-Bio%20package%20%28%2439%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
     <div class="price pop reveal"><div class="plan">Landing Page / Portfolio <span class="spots"><span class="dot"></span>Most Popular</span></div>
       <div class="amount">$79 <small>/ one-time</small></div>
       <p class="for">A homepage that sells you. Free demo first, no hidden fees.</p>
-      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20demo%20for%20the%20Landing%20Page%20%2F%20Portfolio%20package%20(%2479)." target="_blank" rel="noopener">Get Started</a>
+      <a class="btn btn-lime v5" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20demo%20for%20the%20Landing%20Page%20%2F%20Portfolio%20package%20(%2479)." target="_blank" rel="noopener">Get Started</a>
       <ul><li>Full custom responsive website</li><li>Smooth animations &amp; contact buttons</li><li>Free domain &amp; SSL connection</li><li>Delivered in 48–72 hours</li></ul>
       <p class="alt"><a href="mailto:hello@moinulstudio.xyz?subject=Free%20demo%20%E2%80%94%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Landing%20Page%20/%20Portfolio%20package%20%28%2479%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
     <div class="price reveal"><div class="plan">Custom Web Tool</div>
       <div class="amount">$149+ <small>/ project</small></div>
       <p class="for">Tools your audience uses daily. Scoped together before we start.</p>
-      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20discuss%20a%20Custom%20Web%20Tool%20%2F%20Multi-Page%20project%20(%24149%2B)." target="_blank" rel="noopener">Let's Talk</a>
+      <a class="btn btn-lime v6" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20to%20discuss%20a%20Custom%20Web%20Tool%20%2F%20Multi-Page%20project%20(%24149%2B)." target="_blank" rel="noopener">Let's Talk</a>
       <ul><li>Calculators, estimators &amp; dashboards</li><li>Up to 5 custom designed pages</li><li>Fast cloud deployment &amp; SEO basics</li><li>Priority revisions &amp; support</li></ul>
       <p class="alt"><a href="mailto:hello@moinulstudio.xyz?subject=Free%20demo%20%E2%80%94%20Custom%20Web%20Tool%20project%20%28%24149%2B%29&body=Hi%20Moinul%2C%0A%0AI%20am%20interested%20in%20the%20Custom%20Web%20Tool%20project%20%28%24149%2B%29.%20Please%20send%20me%20a%20free%20demo.%0AMy%20channel/brand%20link%3A%20%0A">or email me instead →</a></p></div>
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section id="contact"><div class="wrap v8">
   <div class="contact-panel reveal">
-    <div><span class="pill">Contact Us</span>
+    <div><span class="sec-tag v7">Contact Us</span>
       <h2>Let's build yours next.</h2>
       <p class="sub">Send me your brand name or channel link — I'll build a free live homepage demo so you can see it before spending a single dollar.</p>
       <div class="contact-meta">
-        <div><b>Email</b><a href="mailto:hello@moinulstudio.xyz?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">✉ hello@moinulstudio.xyz</a></div>
+        <div><b>Email</b><a href="mailto:hello@moinulstudio.xyz?subject=Free%20homepage%20demo%20request&body=Hi%20Moinul%2C%0A%0AI%20would%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21">hello@moinulstudio.xyz</a></div>
         <div><b>WhatsApp</b><a href="https://wa.me/8801618043931" target="_blank" rel="noopener">Chat with Moinul →</a></div>
         <div><b>Follow</b><div class="socials" style="margin:0">
           <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
           <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-          <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a></div></div>
+          <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">@</a></div></div>
       </div>
     </div>
     <div class="contact-visual"><div class="inner">
       <b>Free live demo — no card, no risk</b>
       <p>Demo first · Pay when you love it · 48–72 hours · You own everything</p>
-      <a class="btn btn-lime" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
+      <a class="btn btn-lime v7" href="https://wa.me/8801618043931?text=Hi%20Moinul!%20I%27d%20like%20a%20free%20live%20homepage%20demo%20for%20my%20brand." target="_blank" rel="noopener">Start a Project →</a>
     </div></div>
   </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <div class="sec-head reveal"><span class="pill">FAQ</span>
+<section id="faq"><div class="wrap v9">
+  <div class="sec-head reveal v7"><span class="sec-tag v8">FAQ</span>
     <h2>Frequently Asked Questions.</h2>
     <p>Common questions about the demo, timeline, revisions and ownership.</p></div>
   <div class="faq-list">
-    <details class="reveal"><summary>Is the homepage demo really free?</summary>
+    <details class="reveal v3"><summary>Is the homepage demo really free?</summary>
       <p>Yes — 100% free, no card, no obligation. I build a live homepage for your brand and send you the link. If you love it, we continue with 50% upfront. If not, you keep the link and owe nothing.</p></details>
-    <details class="reveal"><summary>How fast will my site be ready?</summary>
+    <details class="reveal v4"><summary>How fast will my site be ready?</summary>
       <p>Link-in-bio pages ship in 24 hours. Landing pages and portfolios take 48–72 hours. Custom tools and multi-page sites are scoped together on WhatsApp before we start, so the timeline is agreed upfront.</p></details>
-    <details class="reveal"><summary>What if I want changes?</summary>
+    <details class="reveal v5"><summary>What if I want changes?</summary>
       <p>Every package includes revision rounds until it feels right — text, colors, sections, buttons. Because you approve the free demo first, big surprises are rare; we refine from something you already liked.</p></details>
-    <details class="reveal"><summary>Who owns the domain and hosting?</summary>
+    <details class="reveal v6"><summary>Who owns the domain and hosting?</summary>
       <p>You do — completely. Your site launches on your own domain with free SSL, hosted on Cloudflare's free tier. No monthly rent to me, no lock-in, and the code is yours to keep or move anytime.</p></details>
   </div>
 </div></section>
 
-<footer><div class="wrap">
+<footer><div class="wrap v10">
   <a class="logo" href="/"><span class="logo-mark">M</span>Moinul Studio</a>
   <p class="tag">Web design &amp; micro-SaaS for creators, freelancers and small brands — built for speed, trust and sales.</p>
   <div class="foot-links"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#process">Process</a><a href="/#about">About</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
   <div class="socials">
     <a href="https://github.com/moinul-dev" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
     <a href="https://wa.me/8801618043931" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-    <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">✉</a>
+    <a href="mailto:hello@moinulstudio.xyz?subject=Project%20enquiry&body=Hi%20Moinul%2C%0A%0AI%27d%20like%20to%20start%20a%20project.%20Please%20send%20me%20a%20free%20live%20homepage%20demo%20first.%0AMy%20channel/brand%20link%3A%20%0A%0AThanks%21" aria-label="Email">@</a>
   </div>
   <div class="foot-bar"><span>© 2026 Moinul Studio. All rights reserved.</span><span>Built by <b>Moinul Islam</b> · Dhaka / Worldwide</span></div>
 </div></footer>
@@ -664,6 +792,12 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   const tick=t=>{const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
   requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+
+<script>
+(function(){var b=document.getElementById('themeBtn');function sync(){var d=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#050505':'#f4f1e8');}
+sync();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('ms-theme',n);}catch(e){}sync();});
+if(matchMedia){var mq=matchMedia('(prefers-color-scheme: light)');var f=function(e){try{if(!localStorage.getItem('ms-theme')){document.documentElement.dataset.theme=e.matches?'light':'dark';sync();}}catch(err){}};if(mq.addEventListener)mq.addEventListener('change',f);}})();
 </script>
 </body>
 </html>
