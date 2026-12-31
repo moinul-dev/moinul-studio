@@ -30,32 +30,45 @@
       "@id": "https://moinulstudio.xyz/#website",
       "url": "https://moinulstudio.xyz/",
       "name": "Moinul Studio",
+      "alternateName": "MoinulStudio",
       "description": "Moinul Studio builds clean, fast, mobile-friendly websites, landing pages and micro-SaaS tools.",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://moinulstudio.xyz/#studio"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://moinulstudio.xyz/#moinul-islam",
-      "name": "Moinul Islam",
+      "name": "Md. Moinul Islam",
+      "alternateName": "Moinul Islam",
       "url": "https://moinulstudio.xyz/",
       "email": "hello@moinulstudio.xyz",
       "jobTitle": "Founder, Moinul Studio",
       "image": "https://moinulstudio.xyz/moinul-photo.webp",
+      "worksFor": {
+        "@id": "https://moinulstudio.xyz/#studio"
+      },
       "sameAs": [
-        "https://github.com/moinul-dev",
         "https://www.facebook.com/moinulstudio",
         "https://www.instagram.com/moinul.studio/",
+        "https://www.tiktok.com/@moinul.studio",
         "https://www.linkedin.com/in/moinulstudio/",
         "https://www.youtube.com/@moinulstudiobd",
-        "https://www.tiktok.com/@moinul.studio",
+        "https://github.com/moinul-dev",
         "https://www.agensi.io/creators/moinul"
       ]
     },
     {
-      "@type": "ProfessionalService",
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
       "@id": "https://moinulstudio.xyz/#studio",
       "name": "Moinul Studio",
+      "alternateName": "MoinulStudio",
       "url": "https://moinulstudio.xyz/",
+      "logo": "https://moinulstudio.xyz/og-image.png",
       "image": "https://moinulstudio.xyz/og-image.png",
       "description": "Web design and micro-SaaS studio building clean, fast, mobile-friendly websites, landing pages and web tools.",
       "email": "hello@moinulstudio.xyz",
@@ -63,7 +76,65 @@
         "@id": "https://moinulstudio.xyz/#moinul-islam"
       },
       "areaServed": "Worldwide",
-      "priceRange": "$39-$149+"
+      "priceRange": "$39-$149+",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hello@moinulstudio.xyz",
+        "url": "https://moinulstudio.xyz/#contact",
+        "availableLanguage": [
+          "en",
+          "bn"
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/moinulstudio",
+        "https://www.instagram.com/moinul.studio/",
+        "https://www.tiktok.com/@moinul.studio",
+        "https://www.linkedin.com/in/moinulstudio/",
+        "https://www.youtube.com/@moinulstudiobd",
+        "https://github.com/moinul-dev",
+        "https://www.agensi.io/creators/moinul"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Moinul Studio website packages",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "39",
+            "priceCurrency": "USD",
+            "url": "https://moinulstudio.xyz/#pricing",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Link-in-Bio package",
+              "description": "Custom branded link-in-bio page, mobile-first, hosted free on Cloudflare Pages, delivered in 24 hours."
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "79",
+            "priceCurrency": "USD",
+            "url": "https://moinulstudio.xyz/#pricing",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Landing Page / Portfolio package",
+              "description": "Full custom responsive website with smooth animations and contact buttons; client domain connected free with SSL, delivered in 48-72 hours."
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "149",
+            "priceCurrency": "USD",
+            "url": "https://moinulstudio.xyz/#pricing",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom Web Tool package",
+              "description": "Custom web tool or multi-page site (up to 5 pages), scoped together before starting; price starts at $149 per project."
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "FAQPage",
