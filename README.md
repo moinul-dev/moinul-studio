@@ -40,9 +40,13 @@ Live tools and products built by Moinul Studio:
   Bangla content, public-domain films, live news and sports channels.
 - **[GolpoReel](https://golporeel.moinulstudio.xyz)** — Bangla cartoon-story maker
   with voice-over and video export.
-- **[Vorniq](https://vorniq.moinulstudio.xyz)** — a tiny Bangla-first AI model
-  (13.6M parameters) built from scratch; runs on-device, answers in Bangla,
-  Banglish, and English. [Try the demo](https://vorniq.moinulstudio.xyz/demo).
+- **[Vorniq](https://vorniq.moinulstudio.xyz)** — offline Bangla tutor for
+  Class 6–10 Math + Science: Mistake Lab (Bhuler Lab) finds your first wrong
+  step and hints before the solution, Home Lab (Ghorer Lab) teaches science
+  through everyday Bangladesh life. Verified answers only — unknown questions
+  get an honest refusal. Underneath: a 13.58M-parameter model built from
+  scratch (held-out 70/168, proof-of-concept, open in Model Lab).
+  [Open the tutor](https://vorniq.moinulstudio.xyz/demo).
 - **[Typestalgic](https://typestalgic.moinulstudio.xyz)** — nostalgic mechanical
   typewriter writing app (web, PWA, Android) plus a typewriter keyboard
   with Bangla phonetic typing.
